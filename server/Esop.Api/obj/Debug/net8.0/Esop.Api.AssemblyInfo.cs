@@ -13,10 +13,10 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Esop.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d907721f3deb885b75db0c3baaaa9c84e422beb")]
 [assembly: System.Reflection.AssemblyProductAttribute("Esop.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Esop.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
 
-// ??MSBuild WriteCodeFragment ������??
+// 由 MSBuild WriteCodeFragment 类生成。
 
