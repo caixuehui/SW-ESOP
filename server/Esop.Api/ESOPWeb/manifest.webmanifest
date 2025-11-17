@@ -1,0 +1,19 @@
+{
+  "name": "ESOP Terminal",
+  "short_name": "ESOP",
+  "description": "ESOP production terminal progressive web application.",
+  "start_url": "./main.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f2937",
+  "theme_color": "#4f46e5",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "./icons/esop-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

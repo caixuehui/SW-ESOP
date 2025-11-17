@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <title>ESOP 终端 Demo - 启动页</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+   -->
+    <link rel="stylesheet" href="./scripts/lib/bootstrap@5.3.8/bootstrap.min.css">
+    <link rel="stylesheet" href="./scripts/lib/bootstrap@5.3.8/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./styles/common.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .startup-container {
+            text-align: center;
+            color: white;
+        }
+        .startup-logo {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .startup-text {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .startup-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .progress-container {
+            margin-top: 3rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="startup-container">
+        <div class="startup-logo">
+            <i class="bi bi-cpu"></i>
+        </div>
+        <div class="startup-text">ESOP 智能终端系统</div>
+        <div class="startup-subtitle">正在初始化...</div>
+        <div class="progress-container">
+            <div class="progress" style="height: 8px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                     role="progressbar" aria-label="loading progress" style="width: 0%" id="loadProgress"></div>
+            </div>
+        </div>
+    </div>
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script> -->
+    <script src="./scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js"></script>
+    <script src="./scripts/api.js"></script>
+    <script src="./scripts/pwa.js"></script>
+    <script>
+        // 启动加载 + 登录有效性校验
+        let progress = 0;
+        // 启动加载进度条
+        const progressBar = document.getElementById('loadProgress');
+        // 校验登录有效性，决定跳转方向
+        async function decideNext() {
+            //读取本地缓存
+            const s = localStorage.getItem('esop_device');
+             // 校验登录状态
+            if (!s) { window.location.href = './register.html'; return; }
+            // 解析设备资料
+            const dev = JSON.parse(s);
+            try {
+                if (!dev?.isRegistered) throw new Error('not-registered');
+                // 服务端校验登录有效性
+                await window.EsopApi?.loginDevice({ ip: dev.ip, mac: dev.mac, processType: dev.processType });
+                window.location.href = './main.html';
+            } catch (e) {
+                // 友好分支：尽可能带上设备资料进入注册页（已注册视图）
+                try {
+                    if (dev?.deviceCode) {
+                        try {
+                            // 服务端校验设备有效性
+                            const info = await window.EsopApi?.getDeviceInfo(dev.deviceCode);
+                            // 保存设备资料到本地
+                            if (info && info.deviceCode) {
+                                // 保存设备资料到本地
+                                localStorage.setItem('esop_device_profile', JSON.stringify(info));
+                            } else {
+                                // 设备无效，提示用户重新注册
+                                sessionStorage.setItem('prefill_device_code', dev.deviceCode);
+                            }
+                        } catch {
+                            // 设备无效，提示用户重新注册
+                            sessionStorage.setItem('prefill_device_code', dev.deviceCode);
+                        }
+                    }
+                } finally {
+                    // 无论如何都跳转到注册页
+                    try {
+                        // 清除本地缓存
+                         localStorage.removeItem('esop_device');
+                         } catch(err) 
+                         {
+                            console.error('Failed to remove esop_device from localStorage',err);
+                         }
+                    window.location.href = './register.html';
+                }
+            }
+        }
+        // 模拟加载进度
+        const loadInterval = setInterval(() => {
+            progress += Math.random() * 30;
+            if (progress > 100) progress = 100;
+            progressBar.style.width = progress + '%';
+            if (progress >= 100) {
+                clearInterval(loadInterval);
+                setTimeout(decideNext, 300);
+            }
+        }, 200);
+    </script>
+</body>
+</html>

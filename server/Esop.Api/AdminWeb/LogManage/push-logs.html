@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>推送日志监控 - ESOP 管理台</title>
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.min.css">
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/admin/scripts/lib/flatpickr/flatpickr.min.css">
+  <link rel="stylesheet" href="/admin/styles/datetime-picker.css">
+  <style>
+    body { background:#f5f7fb; padding:16px; font-family:"Segoe UI", Arial, sans-serif; min-height:100vh; }
+    h5 { font-weight:600; color:#1f2a37; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; background:#fff; border:1px solid #dbe4f3; border-radius:12px; padding:16px; box-shadow:0 8px 24px rgba(15,23,42,0.05); margin-bottom:16px; }
+    .toolbar .field { display:flex; flex-direction:column; gap:4px; min-width:180px; }
+    .toolbar .form-label { font-size:12px; color:#4a5972; margin-bottom:0; }
+    .toolbar .form-control,
+    .toolbar .form-select { font-size:13px; }
+    .toolbar .actions { display:flex; gap:8px; }
+    .card { background:#fff; border:1px solid #dbe4f3; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,0.05); }
+    .card-body { padding:0; }
+    .table-header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #e3eaf6; font-size:13px; color:#50607a; }
+    .table-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; border-top:1px solid #e3eaf6; flex-wrap:wrap; background:#fff; }
+    .table-footer .form-label { margin-bottom:0; font-size:13px; color:#4a5972; }
+    .table-footer select { width:auto; }
+    table thead th { font-size:13px; color:#4b5a70; background:#f6f8fd; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #e3eaf6; position:sticky; top:0; z-index:4; }
+    table tbody td { font-size:13px; vertical-align:middle; }
+    .status-badge { display:inline-flex; align-items:center; gap:4px; border-radius:999px; padding:4px 10px; font-size:12px; }
+    .trigger-badge { display:inline-flex; align-items:center; gap:4px; border-radius:999px; padding:4px 10px; font-size:12px; }
+    #pagerInfo { font-size:13px; color:#50607a; }
+    .col-triggeredAt { width:160px; }
+    .col-device { width:220px; }
+    .col-channel { width:120px; }
+    .col-status { width:120px; }
+    .col-attempts { width:90px; }
+    .col-trigger { width:220px; }
+    .col-completed { width:160px; }
+    .col-actions { width:150px; }
+    .table-wrapper { position:relative; }
+    .table-wrapper.loading tbody { opacity:0.45; pointer-events:none; }
+    .loading-overlay { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(245,247,251,0.82); z-index:5; }
+    .table-wrapper.loading .loading-overlay { display:flex; }
+    .table-scroll { overflow:auto; min-height:220px; }
+    .table-footer.disabled { opacity:0.6; pointer-events:none; }
+  </style>
+</head>
+<body>
+
+  <form id="filterForm" class="toolbar" autocomplete="off">
+    <div class="field">
+      <label class="form-label" for="filterBegin">开始时间</label>
+      <input class="form-control form-control-sm" id="filterBegin" name="filterBegin" data-datetime-picker data-date-format="Y-m-d H:i:S" placeholder="YYYY-MM-DD HH:MM:SS" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label class="form-label" for="filterEnd">结束时间</label>
+      <input class="form-control form-control-sm" id="filterEnd" name="filterEnd" data-datetime-picker data-date-format="Y-m-d H:i:S" placeholder="YYYY-MM-DD HH:MM:SS" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label class="form-label" for="filterDevice">设备编码</label>
+      <input type="text" class="form-control form-control-sm" id="filterDevice" name="filterDevice" placeholder="SJ-ESOP-..." />
+    </div>
+    <div class="field">
+      <label class="form-label" for="filterEquipment">工序设备</label>
+      <input type="text" class="form-control form-control-sm" id="filterEquipment" name="filterEquipment" placeholder="SJ-001-01" />
+    </div>
+    <div class="field">
+      <label class="form-label" for="filterEvent">事件</label>
+      <select class="form-select form-select-sm" id="filterEvent" name="filterEvent">
+        <option value="">全部</option>
+        <option value="WorkOrdersSnapshot">WorkOrdersSnapshot</option>
+        <option value="DocsQueueSnapshot">DocsQueueSnapshot</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="form-label" for="filterChannel">通道</label>
+      <select class="form-select form-select-sm" id="filterChannel" name="filterChannel">
+        <option value="">全部</option>
+        <option value="SignalR">SignalR</option>
+        <option value="SSE">SSE</option>
+        <option value="Polling">Polling</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="form-label" for="filterStatus">状态</label>
+      <select class="form-select form-select-sm" id="filterStatus" name="filterStatus">
+        <option value="">全部</option>
+        <option value="Success">成功</option>
+        <option value="Failed">失败</option>
+        <option value="Pending">待处理</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="form-label" for="filterTrigger">触发类型</label>
+      <select class="form-select form-select-sm" id="filterTrigger" name="filterTrigger">
+        <option value="">全部</option>
+        <option value="Auto">自动</option>
+        <option value="Manual">人工</option>
+        <option value="Replay">重放</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="form-label" for="filterCorrelation">关联 ID</label>
+      <input type="text" class="form-control form-control-sm" id="filterCorrelation" name="filterCorrelation" placeholder="CorrelationId" />
+    </div>
+    <div class="field">
+      <label class="form-label" for="filterParent">父记录</label>
+      <input type="text" class="form-control form-control-sm" id="filterParent" name="filterParent" placeholder="ParentId" />
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary btn-sm" id="btnSearch"><i class="bi bi-search"></i> 查询</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" id="btnReset">重置</button>
+    </div>
+  </form>
+
+  <div class="card">
+    <div class="card-body table-wrapper" id="tableWrapper">
+
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="d-flex align-items-center gap-3 text-primary">
+          <div class="spinner-border" role="status" aria-hidden="true"></div>
+          <span class="fw-semibold">加载中...</span>
+        </div>
+      </div>
+      <div class="table-responsive table-scroll">
+        <table class="table table-sm table-hover table-bordered align-middle mb-0" id="logTable">
+          <thead>
+            <tr>
+              <th class="col-triggeredAt">触发时间</th>
+              <th class="col-device">设备 / 工序</th>
+              <th>事件</th>
+              <th class="col-channel">通道</th>
+              <th class="col-status">状态</th>
+              <th class="col-attempts">尝试</th>
+              <th class="col-trigger">触发方</th>
+              <th class="col-completed">完成时间</th>
+              <th>错误</th>
+              <th class="col-actions">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="10" class="text-center text-muted py-4">暂无数据</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer" id="tableFooter">
+        <span id="pagerInfo">0 条记录</span>
+        <div class="d-flex align-items-center gap-2">
+          <label class="form-label" for="pageSizeSelect">每页</label>
+          <select class="form-select form-select-sm" id="pageSizeSelect">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+        <nav aria-label="Page navigation" class="ms-auto">
+          <ul class="pagination pagination-sm mb-0" id="pager"></ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script src="/admin/scripts/lib/jquery/jquery-3.7.1.min.js"></script>
+  <script src="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js"></script>
+  <script src="/admin/scripts/lib/flatpickr/flatpickr.min.js"></script>
+  <script src="/admin/scripts/lib/flatpickr/l10n/zh.js"></script>
+  <script src="/admin/scripts/datetime-picker.js"></script>
+  <script src="/admin/scripts/ui.js"></script>
+  <script src="/admin/scripts/push-logs.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>ESOP 后台管理 - 初始化</title>
+	<link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.min.css" />
+	<link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap-icons.min.css" />
+	<style>
+		:root { color-scheme: light; }
+		body { background:#0b1c2c; color:#e9f0f8; min-height:100vh; margin:0; font-family:"Segoe UI",Tahoma,Arial,sans-serif; }
+		.init-wrapper { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:32px; gap:48px; }
+		.init-card { background:rgba(13,37,56,0.72); border:1px solid rgba(80,130,180,0.35); border-radius:18px; padding:48px; width:100%; max-width:680px; box-shadow:0 24px 80px rgba(0,0,0,0.35); backdrop-filter:blur(10px); }
+		.init-title { display:flex; align-items:center; gap:16px; margin-bottom:24px; }
+		.logo-circle { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#55a3ff,#1c74d4); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:600; color:#fff; }
+		.init-progress { height:14px; background:rgba(15,54,94,0.6); border-radius:10px; overflow:hidden; margin-bottom:8px; }
+		.init-bar { height:100%; width:10%; background:linear-gradient(90deg,#4ec5ff 0%,#3f80ff 100%); transition:width .4s ease; }
+		.init-meta { color:#a9c6e3; font-size:15px; margin-bottom:24px; }
+		.init-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+		.init-tips { display:flex; flex-direction:column; gap:8px; font-size:14px; color:#8fb9e0; }
+		.badge-soft { background:rgba(35,171,255,0.16); color:#8fd2ff; border-radius:999px; padding:4px 12px; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0.08em; }
+		.status-text { display:flex; align-items:center; gap:8px; font-size:15px; color:#c7d9ea; }
+		.init-footer { text-align:center; font-size:12px; color:#547aa2; margin-top:16px; }
+		.btn-outline-light:hover { color:#0b1c2c; }
+	</style>
+</head>
+<body>
+	<div class="init-wrapper">
+		<div class="init-card">
+			<div class="badge-soft">ESOP Platform · Operations</div>
+			<div class="init-title">
+				<div class="logo-circle">ES</div>
+				<div>
+					<h2 class="h4 mb-1">ESOP 智能终端管理系统</h2>
+					<div class="status-text"><i class="bi bi-router"></i><span id="initStatus">正在校验配置...</span></div>
+				</div>
+			</div>
+			<div class="init-progress"><div class="init-bar" id="initProgress"></div></div>
+			<div class="init-meta">
+				<div id="initTip">加载核心模块、校验终端同步服务、准备实时监控仪表盘。</div>
+			</div>
+			<div class="init-actions">
+				<div class="init-tips">
+					<div><i class="bi bi-check-circle-fill text-info"></i> 企业级权限头校验：<span class="text-light">已启用（X-Admin-User）</span></div>
+					<div><i class="bi bi-cloud-arrow-down-fill text-info"></i> 文档分发缓冲区：<span class="text-light">检测中...</span></div>
+					<div><i class="bi bi-hdd-network-fill text-info"></i> 设备心跳监听：<span class="text-light">排队启动</span></div>
+				</div>
+				<button class="btn btn-outline-light btn-sm" id="btnEnter"><i class="bi bi-lightning-charge-fill me-1"></i>立即进入控制台</button>
+			</div>
+		</div>
+		<div class="init-footer">© ESOP Platform Operations Center · 以数据驱动生产协同</div>
+	</div>
+
+	<script>
+		(function(){
+			const progressEl = document.getElementById('initProgress');
+			const statusEl = document.getElementById('initStatus');
+			const tipEl = document.getElementById('initTip');
+			const btnEnter = document.getElementById('btnEnter');
+			const checkpoints = [
+				{ pct: 20, status: '加载配置模板...', tip: '同步工序、工单、终端数据结构定义。' },
+				{ pct: 45, status: '激活实时消息管道...', tip: '终端心跳、告警、下载队列开始监听。' },
+				{ pct: 70, status: '准备管理仪表盘...', tip: '生成预置 KPI、小组件与模块权限。' },
+				{ pct: 92, status: '校验缓存与文档索引...', tip: '比对最新文档版本与工单绑定关系。' }
+			];
+			let pointer = 0;
+			let progress = 8;
+			const advance = () => {
+				progress = Math.min(progress + Math.random() * 18, 100);
+				progressEl.style.width = progress + '%';
+				if (pointer < checkpoints.length && progress >= checkpoints[pointer].pct) {
+					const cp = checkpoints[pointer];
+					statusEl.textContent = cp.status;
+					tipEl.textContent = cp.tip;
+					pointer += 1;
+				}
+				if (progress >= 100) {
+					statusEl.textContent = '初始化完成，正在进入控制台';
+					tipEl.textContent = '若未自动跳转，请点击下方按钮进入。';
+					clearInterval(timer);
+					setTimeout(goHome, 900);
+				}
+			};
+			const timer = setInterval(advance, 360);
+			const goHome = () => { window.location.href = '/admin/home.html'; };
+			btnEnter.addEventListener('click', goHome);
+			advance();
+		})();
+	</script>
+</body>
+</html>

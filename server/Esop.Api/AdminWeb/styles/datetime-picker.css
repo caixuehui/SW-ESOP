@@ -1,0 +1,58 @@
+.flatpickr-calendar {
+  border-radius: 12px;
+  border: 1px solid #dbe4f3;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.15);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+}
+
+.flatpickr-day.today {
+  border-color: #0d6efd;
+  color: #0d6efd;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected:hover {
+  background: #0d6efd;
+  border-color: #0d6efd;
+  color: #fff;
+}
+
+.flatpickr-day:hover {
+  background: #e7f1ff;
+  border-color: #d0e3ff;
+}
+
+.flatpickr-time input {
+  font-size: 13px;
+  padding: 4px;
+}
+
+.flatpickr-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #e7edf7;
+  padding: 8px 12px;
+  background: #f8faff;
+}
+
+.flatpickr-footer button {
+  border: none;
+  background: transparent;
+  color: #0d6efd;
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.flatpickr-footer button:hover {
+  background: rgba(13, 110, 253, 0.1);
+}
+
+.flatpickr-footer button:active {
+  background: rgba(13, 110, 253, 0.2);
+}

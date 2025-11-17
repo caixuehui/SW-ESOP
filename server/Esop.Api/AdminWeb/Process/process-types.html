@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>工序管理</title>
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.min.css" />
+  <style>
+    body {
+      padding: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .status-badge {
+      font-size: 12px;
+    }
+
+    .w-200 {
+      width: 200px;
+    }
+
+    .col-check {
+      width: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar">
+    <input id="searchBox" class="form-control w-200" placeholder="搜索 编码/名称" title="搜索 编码或名称" />
+    <button id="btnSearch" class="btn btn-primary btn-sm">查询</button>
+    <button id="btnCreate" class="btn btn-success btn-sm">新建</button>
+    <button id="btnBatchDelete" class="btn btn-danger btn-sm" disabled>批量删除</button>
+    <span id="opMsg" class="text-secondary"></span>
+  </div>
+  <table class="table table-sm table-bordered align-middle" id="ptTable">
+    <thead class="table-light">
+      <tr>
+        <th class="col-check"><input type="checkbox" id="chkAll" aria-label="全选" title="全选" /></th>
+        <th>编码</th>
+        <th>名称</th>
+        <th>状态</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <nav>
+    <ul class="pagination pagination-sm" id="pager"></ul>
+  </nav>
+
+  <div class="modal" tabindex="-1" id="editModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title" id="modalTitle">新建工序</h6><button type="button" class="btn-close"
+            data-bs-dismiss="modal" aria-label="关闭" title="关闭"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editForm">
+            <div class="mb-2">
+              <label class="form-label">编码(Code)</label>
+              <input id="fCode" class="form-control" maxlength="16" required placeholder="如 SJ/HJ/DPH" title="工序编码" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">名称</label>
+              <input id="fName" class="form-control" required placeholder="工序名称" title="工序名称" />
+            </div>
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" id="fEnabled" checked>
+              <label class="form-check-label" for="fEnabled">启用</label>
+            </div>
+          </form>
+          <div class="text-danger small" id="formErr"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">取消</button>
+          <button class="btn btn-primary btn-sm" id="btnSave">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/scripts/lib/jquery/jquery-3.7.1.min.js"></script>
+  <script src="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js"></script>
+  <script>
+    const ADMIN_USER = 'demo-admin';
+    let pageIndex = 1, pageSize = 20, total = 0, currentCode = null; const apiBase = '/api/admin/process-types';
+    const hdr = { 'X-Admin-User': ADMIN_USER, 'Content-Type': 'application/json' };
+
+    function loadData() {
+      const kw = $('#searchBox').val();
+      const qs = new URLSearchParams({ pageIndex, pageSize }); if (kw) qs.append('search', kw);
+      $('#ptTable tbody').html('<tr><td colspan=5 class="text-center text-secondary">加载中...</td></tr>');
+      fetch(`${apiBase}/list?${qs}`).then(r => r.json()).then(res => { total = res.total; renderRows(res.items); renderPager(); });
+    }
+    function renderRows(items) {
+      const tb = $('#ptTable tbody'); if (!items.length) { tb.html('<tr><td colspan=5 class="text-center text-muted">无数据</td></tr>'); return; }
+      tb.empty(); items.forEach(it => {
+        tb.append(`<tr data-code='${it.code}'>
+          <td><input type='checkbox' class='rowChk'/></td>
+          <td>${it.code}</td>
+          <td>${it.name}</td>
+          <td>${it.isEnabled ? '<span class=\"badge bg-success status-badge\">启用</span>' : '<span class=\"badge bg-secondary status-badge\">停用</span>'}</td>
+          <td>
+            <button class='btn btn-outline-primary btn-sm btn-edit'>编辑</button>
+            <button class='btn btn-outline-danger btn-sm btn-del'>删除</button>
+          </td>
+        </tr>`);
+      }); updateBatch();
+    }
+    function renderPager() { 
+      const pager = $('#pager'); 
+      pager.empty(); 
+      const pages = Math.ceil(total / pageSize) || 1; 
+      const add = (p, t, a = true) => { 
+        const li = $(`<li class='page-item ${p === pageIndex ? 'active' : ''}
+         ${a ? '' : 'disabled'}'><a class='page-link' href='#'>${t}</a></li>`); 
+         if (a) li.click(() => { pageIndex = p; loadData(); }); pager.append(li);
+         }; add(Math.max(1, pageIndex - 1), '«', pageIndex > 1);
+          for (let p = 1; p <= pages && p <= 10; p++) add(p, p, true); 
+          add(Math.min(pages, pageIndex + 1), '»', pageIndex < pages); 
+        }
+    function openCreate() { currentCode = null; $('#modalTitle').text('新建工序'); $('#fCode').prop('disabled', false); $('#editForm')[0].reset(); $('#fEnabled').prop('checked', true); $('#formErr').text(''); new bootstrap.Modal('#editModal').show(); }
+    function openEdit(code) { currentCode = code; const tr = $(`#ptTable tr[data-code='${code}']`); $('#modalTitle').text('编辑工序'); $('#fCode').val(code).prop('disabled', true); $('#fName').val(tr.children().eq(2).text()); $('#fEnabled').prop('checked', tr.children().eq(3).text().includes('启用')); $('#formErr').text(''); new bootstrap.Modal('#editModal').show(); }
+    function save() { const body = { code: $('#fCode').val().trim(), name: $('#fName').val().trim(), isEnabled: $('#fEnabled').is(':checked') }; if (!body.code || !body.name) { $('#formErr').text('必填项缺失'); return; } if (currentCode) { fetch(`${apiBase}/${currentCode}`, { method: 'PUT', headers: hdr, body: JSON.stringify({ name: body.name, isEnabled: body.isEnabled }) }).then(r => { if (r.status === 204) { bootstrap.Modal.getInstance(document.getElementById('editModal')).hide(); loadData(); } else r.json().then(j => $('#formErr').text(j.message || '失败')); }); } else { fetch(apiBase, { method: 'POST', headers: hdr, body: JSON.stringify(body) }).then(r => { if (r.status === 201) { bootstrap.Modal.getInstance(document.getElementById('editModal')).hide(); loadData(); } else r.json().then(j => $('#formErr').text(j.message || '失败')); }); } }
+    function delOne(code) { if (!confirm('确认删除?')) return; fetch(`${apiBase}/${code}`, { method: 'DELETE', headers: hdr }).then(r => { if (r.status === 204) loadData(); else r.json().then(j => alert(j.message || '删除失败')); }); }
+    function batchDelete() { const codes = $('.rowChk:checked').map((i, e) => $(e).closest('tr').data('code')).get(); if (!codes.length) return; if (!confirm('批量删除选中工序?')) return; fetch(`${apiBase}/batch-delete`, { method: 'POST', headers: hdr, body: JSON.stringify({ codes }) }).then(r => r.json()).then(res => { $('#opMsg').text(`删除成功 ${res.successCount} 条, 失败 ${res.failedCount} 条`); loadData(); }); }
+    function updateBatch() { $('#btnBatchDelete').prop('disabled', $('.rowChk:checked').length === 0); }
+    $(document).on('change', '#chkAll', function () { $('.rowChk').prop('checked', this.checked); updateBatch(); });
+    $(document).on('change', '.rowChk', updateBatch);
+    $('#btnSearch').click(() => { pageIndex = 1; loadData(); });
+    $('#btnCreate').click(openCreate);
+    $('#btnSave').click(save);
+    $('#btnBatchDelete').click(batchDelete);
+    $(document).on('click', '.btn-edit', e => openEdit($(e.target).closest('tr').data('code')));
+    $(document).on('click', '.btn-del', e => delOne($(e.target).closest('tr').data('code')));
+    loadData();
+  </script>
+</body>
+
+</html>

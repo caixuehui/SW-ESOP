@@ -1,0 +1,191 @@
+/* ESOP 终端 Demo 公共样式 */
+
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --secondary-color: #6c757d;
+    --light-bg: #f8f9fa;
+    --dark-text: #212529;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 通用卡片样式 */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* 按钮样式增强 */
+.btn {
+    border-radius: 8px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* 状态徽章 */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-badge.online {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-badge.offline {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.status-badge.producing {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.status-badge.paused {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.status-badge.pending {
+    background-color: #e2e3e5;
+    color: #41464b;
+}
+
+.status-badge.completed {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+/* 加载动画 */
+.spinner-grow-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* 响应式工具类 */
+@media (max-width: 768px) {
+    .mobile-hide {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) {
+    .desktop-hide {
+        display: none !important;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.5s ease-in-out;
+}
+
+/* 工具提示增强 */
+.tooltip-inner {
+    max-width: 300px;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+/* 通用图标按钮（无背景/无边框，触控友好） */
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    min-width: 44px;
+    min-height: 44px; /* 触控友好尺寸 */
+    background: transparent;
+    border: none;
+    color: white; /* 由所在 Header 背景反差决定，默认白色 */
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+.icon-only { padding: 0.5rem; }
+.icon-btn:hover { color: #e9ecef; transform: translateY(-1px); }
+.icon-btn:active { transform: translateY(0); }
+.icon-btn i { font-size: 1.6rem; line-height: 1; }
+
+/* Header 右侧区域通用布局 */
+.header-actions { display:flex; align-items:center; gap: .6rem; }

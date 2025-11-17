@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <title>ESOP 终端 - 设备注册/登录</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+   -->
+     <link rel="stylesheet" href="./scripts/lib/bootstrap@5.3.8/bootstrap.min.css">
+     <link rel="stylesheet" href="./scripts/lib/bootstrap@5.3.8/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./styles/common.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+    <!-- choices.js: 增强下拉（搜索/键盘导航/大数据量） -->
+    <!-- 优先使用 Cloudflare (cdnjs) ，避免 jsDelivr 连接被重置的问题 -->
+   <link rel="stylesheet" href="./scripts/lib/choices@11.0.5/choices.min.css">
+   <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .register-card {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            position: relative; /* 便于放置右上角重置按钮 */
+        }
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .register-header .icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .register-header h2 {
+            font-weight: bold;
+            color: var(--dark-text);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.75rem;
+            border: 2px solid #e9ecef;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+        }
+        .info-display {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+        }
+        .info-display .label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.875rem;
+            flex: 0 0 96px; /* 固定标签宽度，保证一行展示 */
+            white-space: nowrap;
+        }
+        .info-display .value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 0;
+            flex: 1 1 auto;
+            min-width: 0; /* 使省略号生效 */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        /* 值统一配色（抽公共样式） */
+        .value-primary { color: var(--primary-color) !important; }
+        .equipment-option {
+            padding: 0.5rem;
+        }
+        .equipment-option.unbound {
+            color: var(--danger-color);
+            font-weight: 600;
+        }
+        .equipment-option.bound {
+            color: var(--success-color);
+        }
+        .btn-register {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 1.5rem;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        .status-indicator.registered {
+            background-color: var(--success-color);
+        }
+        .status-indicator.new {
+            background-color: var(--warning-color);
+        }
+
+        /* 右上角重置按钮（浮动小卡片样式） */
+        .reset-fab {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            color: #6c757d;
+            transition: all .2s ease;
+        }
+        .reset-fab:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.18); color: var(--primary-color); }
+        .reset-fab i { font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+    <div class="register-card fade-in">
+        <!-- 右上角浮动重置按钮（移出 header 外） -->
+        <button class="reset-fab d-none" id="btnReset" title="重置">
+            <i class="bi bi-arrow-counterclockwise"></i>
+        </button>
+
+        <div class="register-header text-center">
+            <div class="text-center w-100 position-relative">
+                <div class="icon">
+                    <i class="bi bi-display"></i>
+                </div>
+                <h2 id="pageTitle">设备注册</h2>
+                <p class="text-muted" id="pageSubtitle">请输入设备编码进行注册</p>
+            </div>
+        </div>
+
+        <!-- 未注册视图：仅设备编码输入 -->
+        <div id="viewUnregistered">
+            <div class="mb-3">
+                <label for="inputDeviceCode" class="form-label">
+                    <i class="bi bi-qr-code text-primary"></i> 设备编码 <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control" id="inputDeviceCode" placeholder="例如：SJ-ESOP-DEVIC-0001" required>
+                <div class="invalid-feedback">请输入设备编码</div>
+            </div>
+            <button class="btn btn-primary btn-register" id="btnRegisterByCode">
+                <i class="bi bi-box-arrow-in-right"></i> 注册设备
+            </button>
+        </div>
+
+        <!-- 已注册视图：只读信息 + 登录按钮 -->
+    <div id="viewRegistered" class="d-none">
+            <div class="info-display">
+                <div class="label"><i class="bi bi-gear"></i> 工序</div>
+                <div class="value value-primary" id="vProcessName">-</div>
+            </div>
+            <div class="info-display">
+                <div class="label"><i class="bi bi-cpu"></i> 工序设备</div>
+                <div class="value value-primary"><span id="vEquipCode">-</span><span id="vEquipName" class="ms-2"></span></div>
+            </div>
+            <div class="info-display">
+                <div class="label"><i class="bi bi-upc"></i> 设备编码</div>
+                <div class="value value-primary" id="vDeviceCode">-</div>
+            </div>
+            <div class="info-display">
+                <div class="label"><i class="bi bi-tag"></i> 设备名称</div>
+                <div class="value value-primary" id="vDeviceName">-</div>
+            </div>
+            <div class="info-display">
+                <div class="label"><i class="bi bi-hdd-network"></i> 终端IP</div>
+                <div class="value value-primary" id="vIp">-</div>
+            </div>
+            <div class="info-display">
+                <div class="label"><i class="bi bi-fingerprint"></i> 设备指纹</div>
+                <div class="value value-primary" id="vMac">-</div>
+            </div>
+            <button class="btn btn-primary btn-register" id="btnLogin">
+                <i class="bi bi-box-arrow-in-right"></i> 设备登录
+            </button>
+        </div>
+
+    <div class="alert alert-info mt-3 d-none text-center" id="registeredAlert">
+            <i class="bi bi-info-circle"></i>
+            <strong>设备已注册</strong> - 您可以直接登录进入主界面
+        </div>
+    </div>
+
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script> -->
+    <script src="./scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js"></script>
+    <script src="./scripts/lib/choices@11.0.5/choices.min.js"></script>
+    <!-- 插件只需加载一个，避免冲突：保留 basic 搜索 -->
+    <script src="./scripts/lib/choices@11.0.5/choices.search-basic.min.js"></script>
+    <!-- <script src="./scripts/mock-data.js"></script> -->
+    <script src="./scripts/ui.js"></script>
+    <script src="./scripts/api.js"></script>
+    <script src="./scripts/register.js"></script>
+    <script src="./scripts/pwa.js"></script>
+    <!-- 逻辑已迁移到 scripts/register.js -->
+</body>
+</html>

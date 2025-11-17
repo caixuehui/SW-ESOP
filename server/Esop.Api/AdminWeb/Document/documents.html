@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>文档管理</title>
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.min.css" />
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap-icons.min.css" />
+  <style>
+    body { padding:16px; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+    .table-fixed-header thead th { position:sticky; top:0; background:#f8f9fa; }
+    .toolbar .w-150 { width:150px; }
+    .toolbar .w-140 { width:140px; }
+    .toolbar .w-160 { width:160px; }
+    .toolbar .w-130 { width:130px; }
+    .toolbar .w-120 { width:120px; }
+    .toolbar .w-110 { width:110px; }
+    .col-checkbox { width:26px; }
+    .col-actions { width:220px; }
+  .version-modal .version-list { max-height:60vh; overflow:auto; }
+  .version-modal .version-list table thead th { position:sticky; top:0; background:#f8f9fa; z-index:1; }
+  .version-modal .col-version { width:110px; }
+  .version-modal .col-size { width:110px; text-align:right; white-space:nowrap; }
+  .version-modal .col-meta { width:150px; white-space:nowrap; }
+  .version-modal .col-remark { width:160px; }
+    .versions-summary { background:#f1f3f5; border:1px solid #dee2e6; border-radius:6px; padding:12px; margin-bottom:12px; }
+    .versions-summary .title { font-weight:600; }
+    .versions-summary .meta { font-size:13px; color:#5f6b7a; }
+    .small-muted { font-size:12px; color:#6c757d; }
+    .code-mono { font-family: monospace; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <label class="visually-hidden" for="filterDocType">按文档类型筛选</label>
+    <select id="filterDocType" class="form-select w-150" aria-label="按文档类型筛选"></select>
+    <label class="visually-hidden" for="filterCode">按编号筛选</label>
+    <input id="filterCode" class="form-control w-140" placeholder="编号" aria-label="按编号筛选" />
+  <label class="visually-hidden" for="filterName">按名称筛选</label>
+  <input id="filterName" class="form-control w-160" placeholder="名称" aria-label="按名称筛选" />
+  <label class="visually-hidden" for="filterRemark">按备注筛选</label>
+  <input id="filterRemark" class="form-control w-160" placeholder="备注" aria-label="按备注筛选" />
+  <label class="visually-hidden" for="filterCreatedBy">按创建人筛选</label>
+  <input id="filterCreatedBy" class="form-control w-130" placeholder="创建人" aria-label="按创建人筛选" />
+    <label class="visually-hidden" for="filterEnabled">按启用状态筛选</label>
+    <select id="filterEnabled" class="form-select w-120" aria-label="按启用状态筛选">
+      <option value="">状态(全部)</option>
+      <option value="true">启用</option>
+      <option value="false">停用</option>
+    </select>
+    <label class="visually-hidden" for="filterSort">排序字段</label>
+    <select id="filterSort" class="form-select w-140" aria-label="排序字段">
+      <option value="updated">更新时间</option>
+      <option value="created">创建时间</option>
+      <option value="code">编号</option>
+      <option value="name">名称</option>
+      <option value="version">当前版本</option>
+    </select>
+    <label class="visually-hidden" for="filterDesc">排序方向</label>
+    <select id="filterDesc" class="form-select w-110" aria-label="排序方向">
+      <option value="true">降序</option>
+      <option value="false">升序</option>
+    </select>
+    <button id="btnSearch" class="btn btn-primary btn-sm"><i class="bi bi-search"></i> 查询</button>
+    <button id="btnCreate" class="btn btn-success btn-sm"><i class="bi bi-plus-circle"></i> 新建</button>
+    <button id="btnUpload" class="btn btn-secondary btn-sm" disabled><i class="bi bi-upload"></i> 上传版本</button>
+    <button id="btnPromote" class="btn btn-warning btn-sm" disabled><i class="bi bi-arrow-up-circle"></i> 推广</button>
+    <button id="btnBatchPromote" class="btn btn-outline-warning btn-sm" disabled><i class="bi bi-lightning-charge"></i> 批量推广</button>
+    <span id="opMsg" class="text-secondary small"></span>
+  </div>
+
+  <table class="table table-sm table-bordered align-middle table-fixed-header" id="docTable">
+    <thead class="table-light">
+      <tr>
+        <th class="col-checkbox"><input type="checkbox" id="chkAll" aria-label="选择全部文档" /></th>
+  <th>类型</th><th>编号</th><th>名称</th><th>当前版本</th><th>状态</th><th>备注</th><th>创建人</th><th>创建时间</th><th>更新人</th><th>更新时间</th><th class="col-actions">操作</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <nav><ul class="pagination pagination-sm" id="pager"></ul></nav>
+
+  <!-- 创建/编辑 Modal -->
+  <div class="modal" tabindex="-1" id="editModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title" id="modalTitle">新建文档</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button></div>
+        <div class="modal-body">
+          <form id="editForm" class="vstack gap-2">
+            <input type="hidden" id="fId" />
+            <div>
+              <label class="form-label" for="fDocType">文档类型 *</label>
+              <input id="fDocType" class="form-control" placeholder="例如 SOP" required aria-required="true" />
+            </div>
+            <div>
+              <label class="form-label" for="fCode">编号 *</label>
+              <input id="fCode" class="form-control" required aria-required="true" />
+            </div>
+            <div>
+              <label class="form-label" for="fName">名称 *</label>
+              <input id="fName" class="form-control" required aria-required="true" />
+            </div>
+            <div>
+              <label class="form-label" for="fRemark">备注</label>
+              <textarea id="fRemark" class="form-control" maxlength="200" rows="2" placeholder="最多 200 字"></textarea>
+            </div>
+            <div>
+              <label class="form-label" for="fInitVersion">初始版本(可选，格式 Vx.y.z) 与文件</label>
+              <input id="fInitVersion" class="form-control mb-1" placeholder="如 V1.0.0 或留空" />
+              <label class="visually-hidden" for="fInitFile">初始版本文件</label>
+              <input id="fInitFile" type="file" accept="application/pdf" class="form-control" />
+              <div class="small-muted">留空则不创建初始版本记录。</div>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="fEnabled" checked>
+              <label class="form-check-label" for="fEnabled">启用</label>
+            </div>
+          </form>
+          <div id="formErr" class="text-danger small"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">取消</button>
+          <button class="btn btn-primary btn-sm" id="btnSave">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 上传版本 Modal -->
+  <div class="modal" tabindex="-1" id="uploadModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title">上传新版本</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button></div>
+        <div class="modal-body">
+          <form id="uploadForm" class="vstack gap-2">
+            <input type="hidden" id="uDocId" />
+            <div><label class="form-label" for="uFile">PDF 文件 *</label><input id="uFile" type="file" accept="application/pdf" class="form-control" required aria-required="true" /></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="uSetCurrent" checked><label class="form-check-label" for="uSetCurrent">设为当前版本</label></div>
+            <div><label class="form-label" for="uPathTemplate">自定义路径模板(可选)</label><input id="uPathTemplate" class="form-control" placeholder="/content/docs/{DocType}/{Code}_v{Version}.pdf" /></div>
+          </form>
+          <div id="uploadErr" class="text-danger small"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">取消</button>
+          <button class="btn btn-primary btn-sm" id="btnDoUpload">上传</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 推广 Modal -->
+  <div class="modal" tabindex="-1" id="promoteModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title">推广版本</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button></div>
+        <div class="modal-body">
+          <form id="promoteForm" class="vstack gap-2">
+            <input type="hidden" id="pDocId" />
+            <div><label class="form-label" for="pNewVersion">目标版本 *</label><input id="pNewVersion" class="form-control" placeholder="如 V1.0.5" required aria-required="true" /></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="pUnstartedOnly" checked><label class="form-check-label" for="pUnstartedOnly">仅更新未生产工单</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="pDryRun"><label class="form-check-label" for="pDryRun">仅试运行 (dry-run)</label></div>
+            <div><label class="form-label" for="pReason">理由(可选)</label><input id="pReason" class="form-control" /></div>
+          </form>
+          <div id="promoteResult" class="small"></div>
+          <div id="promoteErr" class="text-danger small"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">关闭</button>
+          <button class="btn btn-outline-primary btn-sm" id="btnDryRun">试运行</button>
+          <button class="btn btn-primary btn-sm" id="btnDoPromote">执行推广</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 批量推广 Modal -->
+  <div class="modal" tabindex="-1" id="batchPromoteModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title">批量推广版本</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button></div>
+        <div class="modal-body">
+          <form id="batchPromoteForm" class="vstack gap-2">
+            <div><label class="form-label" for="bpNewVersion">目标版本 *</label><input id="bpNewVersion" class="form-control" required aria-required="true" /></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="bpUnstartedOnly" checked><label class="form-check-label" for="bpUnstartedOnly">仅更新未生产工单</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="bpDryRun"><label class="form-check-label" for="bpDryRun">仅试运行 (dry-run)</label></div>
+            <div><label class="form-label" for="bpReason">理由(可选)</label><input id="bpReason" class="form-control" /></div>
+          </form>
+          <div id="batchPromoteResult" class="small"></div>
+          <div id="batchPromoteErr" class="text-danger small"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">关闭</button>
+          <button class="btn btn-outline-primary btn-sm" id="btnBatchDryRun">试运行</button>
+          <button class="btn btn-primary btn-sm" id="btnDoBatchPromote">执行推广</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 版本列表 Modal -->
+  <div class="modal" tabindex="-1" id="versionsModal">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content version-modal">
+  <div class="modal-header"><h6 class="modal-title">版本列表</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button></div>
+        <div class="modal-body">
+          <div id="versionsSummary" class="versions-summary d-none"></div>
+          <div id="versionsContainer" class="version-list table-responsive"></div>
+          <div id="versionsErr" class="text-danger small"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/scripts/lib/jquery/jquery-3.7.1.min.js"></script>
+  <script src="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js"></script>
+  <script src="/admin/scripts/documents.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- ESOP 后端 Web API 项目（.NET 8） -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>1591</NoWarn>
+    <CodePage>65001</CodePage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ORM 与数据库 -->
+    <PackageReference Include="SqlSugarCore" Version="5.1.4.155" />
+  <PackageReference Include="Microsoft.Data.SqlClient" Version="4.1.0" />
+    <!-- 日志 -->
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+    <PackageReference Include="Serilog.Sinks.Seq" Version="5.2.2" />
+    <!-- 文档/Swagger -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  <!-- 指标/Prometheus 暴露 -->
+  <PackageReference Include="prometheus-net.AspNetCore" Version="8.0.0" />
+    <!-- 重试 -->
+    <PackageReference Include="Polly" Version="8.4.0" />
+    <!-- 同步协议支持（占位） -->
+    <PackageReference Include="FluentFTP" Version="50.1.0" />
+    <PackageReference Include="SSH.NET" Version="2023.0.1" />
+    <!-- 实时通信 -->
+    <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0" />
+    <!-- 速率限制 / Redis 背板（可选） -->
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.0.7" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="8.0.7" />
+  </ItemGroup>
+</Project>

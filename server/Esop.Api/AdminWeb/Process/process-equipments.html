@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>工序设备管理</title>
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.min.css" />
+  <style>
+    body { padding:16px; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+    .toolbar .search-input { width:220px; }
+    .toolbar .status-filter { width:140px; }
+    .table-fixed-header thead th { position:sticky; top:0; background:#f8f9fa; z-index:2; }
+    tr.selected { background:#fff3cd; }
+    .status-badge { font-size:12px; }
+    #summary { min-height:1rem; }
+    .col-check { width:30px; }
+    .col-process { width:120px; }
+    .col-number { width:140px; }
+    .col-remark { width:250px; }
+    .col-enabled { width:90px; }
+    .col-bind { width:90px; }
+    .col-created-by { width:110px; }
+    .col-created-at { width:180px; }
+    .col-updated-by { width:110px; }
+    .col-updated-at { width:180px; }
+    .col-actions { width:280px; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <select id="processFilter" class="form-select form-select-sm w-auto" aria-label="按工序筛选"></select>
+    <input id="searchInput" class="form-control form-control-sm search-input" placeholder="搜索 编号/名称" />
+    <select id="statusFilter" class="form-select form-select-sm status-filter" aria-label="按状态筛选">
+      <option value="">全部状态</option>
+      <option value="enabled">正常</option>
+      <option value="disabled">停用</option>
+    </select>
+    <button id="btnSearch" class="btn btn-primary btn-sm">查询</button>
+    <button id="btnCreate" class="btn btn-success btn-sm">新建</button>
+    <button id="btnBatchDelete" class="btn btn-danger btn-sm" disabled>批量删除</button>
+    <span id="summary" class="ms-auto text-secondary small"></span>
+  </div>
+  <div class="mb-2">
+    <span id="opMsg" class="small text-secondary"></span>
+  </div>
+  <div class="table-responsive table-fixed-header">
+    <table class="table table-sm table-bordered align-middle table-hover" id="equipTable">
+      <thead class="table-light">
+        <tr>
+          <th class="col-check"><input type="checkbox" id="chkAll" aria-label="全选" /></th>
+          <th class="col-process">工序</th>
+          <th class="col-number">编号</th>
+          <th>名称</th>
+          <th class="col-remark">备注</th>
+          <th class="col-enabled">启用</th>
+          <th class="col-bind">绑定终端</th>
+          <th class="col-created-by">创建人</th>
+          <th class="col-created-at">创建时间</th>
+          <th class="col-updated-by">更新人</th>
+          <th class="col-updated-at">更新时间</th>
+          <th class="col-actions">操作</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <nav aria-label="分页">
+    <ul class="pagination pagination-sm" id="pager"></ul>
+  </nav>
+
+  <div class="modal fade" id="equipModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title" id="modalTitle">新建设备</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+        </div>
+        <div class="modal-body">
+          <form id="equipForm" class="vstack gap-2">
+            <div>
+              <label class="form-label" for="fProcessType">工序类型 *</label>
+              <select id="fProcessType" class="form-select" required></select>
+            </div>
+            <div>
+              <label class="form-label" for="fNumber">设备编号 *</label>
+              <input id="fNumber" type="text" class="form-control" required />
+            </div>
+            <div>
+              <label class="form-label" for="fName">设备名称 *</label>
+              <input id="fName" type="text" class="form-control" required />
+            </div>
+            <div>
+              <label class="form-label" for="fRemark">备注</label>
+              <textarea id="fRemark" class="form-control" rows="3" maxlength="200" placeholder="可选，最多200字"></textarea>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="fEnabled" checked />
+              <label class="form-check-label" for="fEnabled">启用</label>
+            </div>
+          </form>
+          <div id="formError" class="text-danger small"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveEquip">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/scripts/lib/jquery/jquery-3.7.1.min.js"></script>
+  <script src="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js"></script>
+  <script src="/admin/scripts/process-equipments.js"></script>
+</body>
+</html>

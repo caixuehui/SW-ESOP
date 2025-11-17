@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>终端设备管理</title>
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.min.css" />
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap-icons.min.css" />
+  <style>
+    body { padding: 16px; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+    .table-fixed-header thead th { position:sticky; top:0; background:#f8f9fa; }
+    .status-badge { font-size:12px; }
+    .small-muted { font-size: 12px; color:#6c757d; }
+    .toolbar .w-220 { width:220px; }
+    .toolbar .w-140 { width:140px; }
+    .toolbar .w-160 { width:160px; }
+    .col-checkbox { width:30px; }
+    .col-actions { width:240px; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <label class="visually-hidden" for="searchBox">搜索 编码/名称/IP/MAC</label>
+    <input id="searchBox" class="form-control w-220" placeholder="搜索 编码/名称/IP/MAC" aria-label="搜索 编码/名称/IP/MAC" />
+    <select id="filterProcess" class="form-select w-140" aria-label="按工序筛选"></select>
+    <select id="filterStatus" class="form-select w-160" aria-label="按在线状态筛选">
+      <option value="">在线状态(全部)</option>
+      <option value="Online">Online</option>
+      <option value="Offline">Offline</option>
+      <option value="Disabled">Disabled</option>
+    </select>
+    <select id="filterEnabled" class="form-select w-140" aria-label="按启用状态筛选">
+      <option value="">状态(全部)</option>
+      <option value="true">启用</option>
+      <option value="false">停用</option>
+    </select>
+    <button id="btnSearch" class="btn btn-primary btn-sm"><i class="bi bi-search"></i> 查询</button>
+    <button id="btnCreate" class="btn btn-success btn-sm"><i class="bi bi-plus-circle"></i> 新建</button>
+    <div class="dropdown">
+      <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">批量操作</button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#" id="actEnable">批量启用</a></li>
+        <li><a class="dropdown-item" href="#" id="actDisable">批量停用</a></li>
+        <li><hr class="dropdown-divider"/></li>
+        <li><a class="dropdown-item" href="#" id="actBind">批量绑定到工序设备...</a></li>
+        <li><a class="dropdown-item" href="#" id="actUnbind">批量解绑</a></li>
+        <li><hr class="dropdown-divider"/></li>
+        <li><a class="dropdown-item text-danger" href="#" id="actDelete">批量删除</a></li>
+      </ul>
+    </div>
+    <span id="opMsg" class="text-secondary"></span>
+  </div>
+
+  <table class="table table-sm table-bordered align-middle table-fixed-header" id="devTable">
+    <thead class="table-light">
+      <tr>
+        <th class="col-checkbox"><input type="checkbox" id="chkAll" aria-label="选择全部设备" /></th>
+        <th>编码</th><th>名称</th><th>工序</th><th>工序设备</th><th>在线状态</th><th>状态</th><th>注册/最近在线</th><th class="col-actions">操作</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <nav><ul class="pagination pagination-sm" id="pager"></ul></nav>
+
+  <!-- 编辑/新建 Modal -->
+  <div class="modal" tabindex="-1" id="editModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title" id="modalTitle">新建设备</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editForm" class="vstack gap-2">
+            <input type="hidden" id="fId" />
+            <div>
+              <label class="form-label" for="fProcessType">工序类型 *</label>
+              <select id="fProcessType" class="form-select" required aria-label="选择工序类型"></select>
+            </div>
+            <div>
+              <label class="form-label" for="fDeviceCode">设备编码</label>
+              <input id="fDeviceCode" class="form-control" placeholder="留空或填 AUTO 自动生成" />
+              <div class="small-muted">自动生成前缀：*-ESOP-DEVIC-</div>
+            </div>
+            <div>
+              <label class="form-label" for="fDeviceName">设备名称 *</label>
+              <input id="fDeviceName" class="form-control" required aria-required="true" />
+            </div>
+            <div>
+              <label class="form-label" for="fIp">终端 IP *</label>
+              <input id="fIp" class="form-control" required aria-required="true" />
+            </div>
+            <div>
+              <label class="form-label" for="fMac">MAC 地址</label>
+              <input id="fMac" class="form-control" />
+            </div>
+            <div>
+              <label class="form-label" for="fEquip">绑定工序设备</label>
+              <select id="fEquip" class="form-select" aria-label="选择绑定的工序设备"></select>
+              <div class="small-muted">可选；编辑时选择“无（解绑）”可解绑</div>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="fEnabled" checked>
+              <label class="form-check-label" for="fEnabled">启用</label>
+            </div>
+          </form>
+          <div id="formErr" class="text-danger small"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">取消</button>
+          <button class="btn btn-primary btn-sm" id="btnSave">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 批量绑定 Modal -->
+  <div class="modal" tabindex="-1" id="bindModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title">批量绑定</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button></div>
+        <div class="modal-body vstack gap-2">
+          <div>
+            <label class="form-label" for="bProcessType">工序类型</label>
+            <select id="bProcessType" class="form-select" aria-label="批量绑定选择工序类型"></select>
+          </div>
+          <div>
+            <label class="form-label" for="bEquip">工序设备</label>
+            <select id="bEquip" class="form-select" aria-label="批量绑定选择工序设备"></select>
+          </div>
+          <div class="small-muted">仅会绑定工序类型一致的设备；类型不一致将跳过。</div>
+          <div id="bindErr" class="text-danger small"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">取消</button>
+          <button class="btn btn-primary btn-sm" id="btnDoBind">确定绑定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/scripts/lib/jquery/jquery-3.7.1.min.js"></script>
+  <script src="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js"></script>
+  <script src="/admin/scripts/devices.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <title>ESOP 终端 - 文档管理</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+     -->
+        <link rel="stylesheet" href="./scripts/lib/bootstrap@5.3.8/bootstrap.min.css">
+     <link rel="stylesheet" href="./scripts/lib/bootstrap@5.3.8/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./styles/common.css">
+    <link rel="stylesheet" href="./styles/doc-manager.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+</head>
+<body>
+    <!-- Header -->
+    <header class="doc-manager-header">
+        <button class="icon-btn icon-only" id="btnBack" title="返回主界面" onclick="window.location.href='./main.html'">
+            <i class="bi bi-house"></i>
+        </button>
+        <h1>文档管理</h1>
+        <div class="header-actions">
+            <button class="icon-btn icon-only" id="btnRefresh" title="刷新">
+                <i class="bi bi-arrow-clockwise"></i>
+            </button>
+            <a class="btn btn-warning btn-sm d-none" id="linkJobsAdmin" href="./jobs-admin.html" target="_blank">
+                <i class="bi bi-gear"></i> SyncJobs 管理
+            </a>
+            <button class="icon-btn icon-only" id="btnBatchRetry" title="批量重试">
+                <i class="bi bi-arrow-repeat"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 统计信息 -->
+    <div class="stats-panel">
+        <div class="stat-card">
+            <div class="stat-icon running">
+                <i class="bi bi-play-circle"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-label">运行中</div>
+                <div class="stat-value" id="statRunning">0</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon queued">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-label">排队</div>
+                <div class="stat-value" id="statQueued">0</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon completed">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-label">已完成</div>
+                <div class="stat-value" id="statCompleted">0</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon cached">
+                <i class="bi bi-database"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-label">已缓存</div>
+                <div class="stat-value" id="statCached">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 搜索和过滤 -->
+    <div class="filter-panel">
+        <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" id="searchInput" placeholder="搜索文档名称..." class="form-control">
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="downloading">下载中</button>
+            <button class="filter-btn" data-filter="completed">已完成</button>
+            <button class="filter-btn" data-filter="cached">已缓存</button>
+        </div>
+    </div>
+
+    <!-- 文档列表 -->
+    <div class="doc-list-container">
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th width="40%">文档名称</th>
+                    <th width="15%">类型</th>
+                    <th width="10%">版本</th>
+                    <th width="10%">大小</th>
+                    <th width="15%">状态</th>
+                    <th width="10%">缓存</th>
+                    <th width="10%">操作</th>
+                </tr>
+            </thead>
+            <tbody id="docTableBody">
+                <!-- 动态生成 -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 文档详情模态框 -->
+    <div class="modal fade" id="docDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">文档详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-section">
+                        <h6>基本信息</h6>
+                        <table class="table table-sm">
+                            <tr>
+                                <td width="25%">文档名称</td>
+                                <td id="detailName">-</td>
+                            </tr>
+                            <tr>
+                                <td>URL</td>
+                                <td id="detailUrl">-</td>
+                            </tr>
+                            <tr>
+                                <td>文件大小</td>
+                                <td id="detailSize">-</td>
+                            </tr>
+                            <tr>
+                                <td>创建时间</td>
+                                <td id="detailCreated">-</td>
+                            </tr>
+                            <tr>
+                                <td>下载时间</td>
+                                <td id="detailDownloaded">-</td>
+                            </tr>
+                            <tr>
+                                <td>ETag</td>
+                                <td id="detailETag">-</td>
+                            </tr>
+                            <tr>
+                                <td>SHA-256</td>
+                                <td id="detailSha256">-</td>
+                            </tr>
+                            <tr>
+                                <td>RemoteHash</td>
+                                <td id="detailRemoteHash">-</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h6>处理日志</h6>
+                        <div class="log-container" id="logContainer">
+                            <!-- 动态生成 -->
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div id="logAutoRefreshStatus" class="small text-muted">
+                                自动刷新：<span class="status-dot on" id="logAutoRefreshDot" title="开启"></span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-secondary" id="btnDocLogsMore">加载更多</button>
+                                <button class="btn btn-sm btn-outline-primary" id="btnDocLogsResume">恢复自动刷新</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-primary" id="btnViewDoc">查看文档</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script> -->
+    <script src="./scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js"></script>
+    <script src="./scripts/ui.js"></script>
+    <script src="./scripts/api.js"></script>
+    <!-- SignalR 浏览器客户端，带多源降级加载（与主界面一致） -->
+    <script>
+    (function(){
+        var sources = [
+            // 'https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/9.0.6/signalr.min.js',
+            // 'https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/9.0.6/signalr.js',
+            // 'https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js',
+            // 'https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.js',
+            './scripts/lib/signalr/signalr-9.0.6.min.js',
+            './scripts/lib/signalr/signalr-9.0.6.js',
+            './scripts/lib/signalr/signalr-8.0.7.min.js',
+            './scripts/lib/signalr/signalr-8.0.7.js'
+        ];
+        function loadNext(i){
+            if(i>=sources.length) return;
+            var s=document.createElement('script'); s.src=sources[i]; s.defer=true;
+            s.onload=function(){ if(window.setupDocManagerSignalR){ try{ window.setupDocManagerSignalR(); }catch(e){ console.warn('DocManager SignalR 启动失败:', e);} } };
+            s.onerror=function(){ loadNext(i+1); };
+            document.head.appendChild(s);
+        }
+        loadNext(0);
+    })();
+    </script>
+    <script src="./scripts/doc-manager.js"></script>
+    <script src="./scripts/pwa.js"></script>
+</body>
+</html>
