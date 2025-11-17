@@ -1,0 +1,17 @@
+# Database files
+DB/
+
+# Log files
+logs/
+
+# Visual Studio files
+.vs/
+
+# Debug logs
+debug.log
+
+# Test data
+testdata/
+
+# IDE settings
+.vscode/
