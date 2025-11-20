@@ -34,8 +34,9 @@ namespace Esop.Api.Models.Dtos.Dictionary
         /// <summary>
         /// 字典项值
         /// </summary>
+        [Required(ErrorMessage = "字典值不能为空")]
         [StringLength(200, ErrorMessage = "字典项值不能超过200个字符")]
-        public string? DictValue { get; set; }
+        public required string DictValue { get; set; }
 
         /// <summary>
         /// 字典项描述

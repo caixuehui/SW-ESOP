@@ -117,6 +117,17 @@
 
   document.addEventListener('DOMContentLoaded', () => init(document));
 
+  // 导出初始化函数供其他脚本调用
+  window.initializeDateTimePicker = function(selector) {
+    const elements = document.querySelectorAll(selector);
+    elements.forEach(element => {
+      if (!element.hasAttribute('data-datetime-picker')) {
+        element.setAttribute('data-datetime-picker', '');
+      }
+    });
+    init(document);
+  };
+
   window.AdminDatetimePicker = {
     refresh: init,
     setValue,

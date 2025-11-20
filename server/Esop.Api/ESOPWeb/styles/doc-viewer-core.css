@@ -1,0 +1,238 @@
+/* 复用核心内容区样式，供 viewer.css、doc-viewer.html 共享 */
+
+.viewer-toolbar {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform .2s ease, opacity .2s ease;
+}
+.viewer-toolbar.hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    border-bottom: none;
+}
+.doc-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.toolbar-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.page-indicator { font-size: 0.95rem; color: #ddd; }
+.search-box { display: flex; gap: 6px; align-items: center; }
+.search-box input {
+    width: 220px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    padding: 6px 8px;
+}
+.btn-toolbar {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-toolbar:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+.btn-toolbar i {
+    margin-right: 0.5rem;
+}
+.viewer-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+.viewer-body {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+}
+.thumbs-panel {
+    width: 160px;
+    max-width: 30%;
+    height: calc(100vh - 120px);
+    overflow: auto;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 8px;
+    transition: transform .2s ease, opacity .2s ease;
+}
+.thumbs-panel.hidden {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    min-width: 0;
+    max-width: 0;
+    flex: 0 0 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+body.viewer-single-page .viewer-toolbar { display: none !important; }
+body.viewer-single-page .thumbs-panel { display: none !important; }
+body.viewer-no-thumbs .thumbs-panel { display: none !important; }
+body.viewer-no-thumbs .viewer-body { gap: 0; }
+body.viewer-no-tabs .doc-tabs { display: none !important; }
+.thumb-item {
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: #fff;
+}
+.thumb-item:hover { outline: 2px solid rgba(102,126,234,0.6); }
+.doc-display {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    background: white;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: auto;
+    position: relative;
+}
+.doc-display img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.hidden-init { display: none; }
+.pdf-placeholder {
+    padding: 4rem;
+    text-align: center;
+    color: #6c757d;
+}
+.pdf-placeholder i {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+.nav-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+.nav-btn.prev {
+    left: 2rem;
+}
+.nav-btn.next {
+    right: 2rem;
+}
+.doc-tabs {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 1rem;
+    border-radius: 12px;
+    display: none;
+    gap: 1rem;
+    z-index: 10;
+    transition: transform .2s ease, opacity .2s ease;
+}
+.doc-tabs.hidden { transform: translate(-50%, 100%); opacity: 0; pointer-events: none; }
+.doc-tab {
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+.doc-tab:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+.doc-tab.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.doc-tab.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+.hint-text {
+    position: absolute;
+    bottom: 6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 0.75rem 1.5rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    z-index: 5;
+}
+@media (max-width: 768px) {
+    .viewer-toolbar {
+        padding: 0.75rem 1rem;
+    }
+    .doc-title {
+        font-size: 1rem;
+    }
+    .nav-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    .nav-btn.prev {
+        left: 1rem;
+    }
+    .nav-btn.next {
+        right: 1rem;
+    }
+    .doc-tabs {
+        bottom: 1rem;
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+    .doc-tab {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    .hint-text {
+        display: none;
+    }
+}

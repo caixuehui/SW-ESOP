@@ -19,6 +19,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddScoped<IPushLogService, PushLogService>();
             services.AddScoped<IFileMappingService, FileMappingService>();
             services.AddScoped<IRealtimeNotifier, RealtimeNotifier>();
+            services.AddScoped<Esop.Api.Services.Interfaces.Dictionary.IDictionaryService, Esop.Api.Services.Impl.Dictionary.DictionaryService>();
             services.AddSingleton<IPushAlertService, PushAlertService>();
             // 日志独立队列写入
             services.AddSingleton<ILogSink, DbLogBackgroundWriterHostedService>();

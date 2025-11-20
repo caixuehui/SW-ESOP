@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据字典管理</title>
+    <link rel="stylesheet" href="/admin/scripts/lib/vxeui/vxe-table@4.17.15/style.min.css">
+    <link rel="stylesheet" href="/admin/scripts/lib/vxeui/vxe-pc-ui@4.10.26/style.min.css">
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+        [v-cloak] { display: none; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', sans-serif;
+            background-color: #f5f6f7;
+        }
+        .page-wrapper {
+            padding: 24px;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .page-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 0;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 16px;
+            flex: 1;
+            min-height: 0;
+        }
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .tree-card,
+        .dict-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .tree-card .card-body,
+        .dict-card .card-body {
+            flex: 1;
+        }
+        .table-wrapper {
+            flex: 1;
+            min-height: 0;
+        }
+        .table-wrapper .vxe-table {
+            height: 100%;
+        }
+        .dict-toolbar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .dict-toolbar-right {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+        .table-footer {
+            margin-top: 12px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .tree-filter-input {
+            margin-bottom: 10px;
+        }
+        .card-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+        }
+        .card-header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .tree-select-panel {
+            width: 320px;
+            padding: 12px;
+            background-color: #fff;
+            border: 1px solid #e3e8f0;
+            border-radius: 10px;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+        }
+        .tree-select-search {
+            margin-bottom: 10px;
+        }
+        .tree-select-search .vxe-input--inner {
+            border-radius: 8px;
+        }
+        .tree-select-list {
+            max-height: 280px;
+            overflow: auto;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 8px;
+        }
+        .tree-node-disabled {
+            color: #c0c4cc;
+        }
+        .tree-node-flag {
+            font-size: 12px;
+            color: #ff7875;
+            margin-left: 6px;
+        }
+        .tree-select-node {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+        .tree-select-node:hover {
+            background-color: #f0f7ff;
+        }
+        .tree-select-node-label {
+            flex: 1;
+            min-width: 0;
+        }
+        .tree-select-node-disabled {
+            color: #c0c4cc;
+        }
+        .tree-select-trigger {
+            width: 100%;
+            cursor: pointer;
+        }
+        .tree-select-trigger .vxe-input--inner {
+            border-radius: 8px;
+            background-color: #f9fafb;
+        }
+        .tree-select-trigger .vxe-input--suffix {
+            color: #9ca3af;
+        }
+        .tree-action-group {
+            display: flex;
+            gap: 6px;
+            min-width: 120px;
+            flex-wrap: nowrap;
+        }
+        .tree-action {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            -webkit-user-select: none;
+            user-select: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .tree-action-edit {
+            background-color: #e6f2ff;
+            color: #2f88ff;
+        }
+        .tree-action-edit:hover {
+            background-color: #c8e1ff;
+        }
+        .tree-action-delete {
+            background-color: #ffecec;
+            color: #ff4d4f;
+        }
+        .tree-action-delete:hover {
+            background-color: #ffcfcf;
+        }
+        .action-link,
+        .table-action {
+            font-weight: 500;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+        .action-link {
+            padding: 0 6px;
+        }
+        .action-edit {
+            color: #2f88ff;
+        }
+        .action-edit:hover {
+            color: #1a6ae2;
+        }
+        .action-delete {
+            color: #ff4d4f;
+        }
+        .action-delete:hover {
+            color: #d9363e;
+        }
+        .table-action {
+            border-color: transparent;
+            border-radius: 20px;
+            padding: 0 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .table-action.action-edit {
+            background-color: #edf5ff;
+            color: #1f6fe5;
+        }
+        .table-action.action-edit:hover {
+            background-color: #d9e9ff;
+        }
+        .table-action.action-delete {
+            background-color: #fff1f0;
+            color: #d4380d;
+        }
+        .table-action.action-delete:hover {
+            background-color: #ffdad5;
+        }
+        .card-title-flag {
+            color: #f56c6c;
+            margin-left: 4px;
+        }
+        .dict-status-select {
+            width: 120px;
+        }
+        .pulldown-field,
+        .tree-select-trigger {
+            width: 100%;
+        }
+        .dict-action-button {
+            min-width: 80px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            border-radius: 18px;
+            border: 1px solid transparent;
+        }
+        .dict-action-button .vxe-icon,
+        .action-icon {
+            margin-right: 2px;
+        }
+        .query-button {
+            background-color: #2f88ff;
+            color: #fff;
+            border-color: #2f88ff;
+        }
+        .query-button:hover {
+            background-color: #1a6ae2;
+            border-color: #1a6ae2;
+        }
+        .reset-button {
+            background-color: #fff;
+            color: #4c566a;
+            border-color: #d9d9d9;
+        }
+        .reset-button:hover {
+            background-color: #f5f5f5;
+            border-color: #c4c6cc;
+        }
+        .tree-action i {
+            margin-right: 2px;
+        }
+       .vxe-tree--node-wrapper{
+        min-height:36px !important ;
+       }
+        .tree-filter-input{
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="page-wrapper" v-cloak>
+        <div class="page-header"></div>
+
+        <div class="content-grid">
+            <vxe-card class="tree-card">
+                <template #header>
+                    <div class="card-header-row">
+                        <div class="card-header-actions">
+                            <vxe-button status="primary" icon="vxe-icon-add" @click="openCategoryForm()">新增分类</vxe-button>
+                            <vxe-button status="text" icon="vxe-icon-refresh" @click="loadCategoryTree">刷新</vxe-button>
+                        </div>
+                    </div>
+                </template>
+                <div class="card-body">
+                    <vxe-input
+                        v-model="categoryFilter.keyword"
+                        placeholder="输入名称或编码过滤"
+                        clearable
+                        class="tree-filter-input"
+                        @change="filterCategories"></vxe-input>
+                    <vxe-tree
+                        ref="categoryTreeRef"
+                        :data="filteredTree"
+                        title-field="categoryName"
+                        children-field="children"
+                        key-field="id"
+                        :default-expand-all="true"
+                        :highlight-current="true"
+                        :current-key="selectedCategoryId"
+                        expand-field="expand"
+                        :expand-config="treeExpandConfig"
+                        :expand-on-click-node="false"
+                        @node-click="handleCategorySelect">
+                        <template #title="{ node }">
+                            <span>{{ node.categoryName || node.categoryCode || '未命名' }}
+                                <small v-if="!node.isEnabled" class="card-title-flag">(禁用)</small>
+                            </span>
+                        </template>
+                        <template #extra="{ node }">
+                            <div class="tree-action-group">
+                                <span class="tree-action tree-action-edit" @click.stop="openCategoryForm(node)"><i class="vxe-icon-edit action-icon"></i>编辑</span>
+                                <span class="tree-action tree-action-delete" @click.stop="deleteCategory(node)"><i class="vxe-icon-delete action-icon"></i>删除</span>
+                            </div>
+                        </template>
+                    </vxe-tree>
+                </div>
+            </vxe-card>
+
+            <vxe-card class="dict-card">
+                <template #header>
+                    <div class="card-header-row">
+                        <div class="card-header-actions">
+                            <vxe-button status="primary" icon="vxe-icon-add" @click="openDictForm()">新增字典项</vxe-button>
+                            <vxe-button status="success" icon="vxe-icon-refresh" @click="refreshAll(true)">刷新全部</vxe-button>
+                        </div>
+                    </div>
+                </template>
+                <div class="card-body">
+                    <div class="dict-toolbar">
+                        <vxe-input v-model="dictionaryFilter.keyword" placeholder="关键词" clearable @change="loadDictionaries"></vxe-input>
+                        <vxe-select
+                            v-model="dictionaryFilter.isEnabled"
+                            placeholder="状态"
+                            clearable
+                            class="dict-status-select"
+                            @change="loadDictionaries">
+                            <vxe-option :value="true" label="启用"></vxe-option>
+                            <vxe-option :value="false" label="禁用"></vxe-option>
+                        </vxe-select>
+                        <div class="dict-toolbar-right">
+                            <vxe-button class="dict-action-button theme--primary" icon="vxe-icon-search" @click="loadDictionaries">查询</vxe-button>
+                            <vxe-button class="dict-action-button reset-button" icon="vxe-icon-undo" @click="clearDictFilter">重置</vxe-button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <vxe-table
+                            :data="visibleDictionaries"
+                            border
+                            size="mini"
+                            :loading="loading"
+                            :column-config="{ resizable: true }"
+                            show-overflow
+                            highlight-current-row>
+                            <vxe-column type="seq" width="60" title="#"></vxe-column>
+                            <vxe-column field="dictCode" title="编码" width="120"></vxe-column>
+                            <vxe-column field="dictName" title="名称" width="160"></vxe-column>
+                            <vxe-column field="dictValue" title="值" width="140"></vxe-column>
+                            <vxe-column field="categoryName" title="分类" width="140"></vxe-column>
+                            <vxe-column field="description" title="描述"></vxe-column>
+                            <vxe-column field="sortOrder" title="排序" width="80" align="center"></vxe-column>
+                            <vxe-column title="状态" width="100" align="center">
+                                <template #default="{ row }">
+                                    <vxe-tag :type="row.isEnabled ? 'success' : 'danger'">{{ row.isEnabled ? '启用' : '禁用' }}</vxe-tag>
+                                </template>
+                            </vxe-column>
+                            <vxe-column field="updatedAt" title="更新时间" width="160" :formatter="formatDate"></vxe-column>
+                            <vxe-column title="操作" width="160" fixed="right">
+                                <template #default="{ row }">
+                                    <vxe-button size="mini" class="table-action action-edit" icon="vxe-icon-edit" @click="openDictForm(row)">编辑</vxe-button>
+                                    <vxe-button size="mini" class="table-action action-delete" icon="vxe-icon-delete" @click="deleteDictionary(row)">删除</vxe-button>
+                                </template>
+                            </vxe-column>
+                        </vxe-table>
+                    </div>
+                    <div class="table-footer">
+                        <vxe-pager
+                            :current-page="pagination.currentPage"
+                            :page-size="pagination.pageSize"
+                            :page-sizes="[10,20,50,100]"
+                            :total="pagerTotal"
+                            @page-change="handlePageChange"></vxe-pager>
+                    </div>
+                </div>
+            </vxe-card>
+        </div>
+
+        <vxe-modal v-model="categoryForm.visible" :title="categoryForm.title" width="520px" destroy-on-close show-footer>
+            <vxe-form :data="categoryForm.model" :rules="categoryRules" ref="categoryFormRef" title-width="100px">
+                <vxe-form-item field="categoryCode" title="分类编码" span="24">
+                    <vxe-input v-model="categoryForm.model.categoryCode" placeholder="请输入分类编码"></vxe-input>
+                </vxe-form-item>
+                <vxe-form-item field="categoryName" title="分类名称" span="24">
+                    <vxe-input v-model="categoryForm.model.categoryName" placeholder="请输入分类名称"></vxe-input>
+                </vxe-form-item>
+                <vxe-form-item field="parentId" title="上级分类" span="24">
+                    <vxe-pulldown ref="categoryParentSelect" trigger="manual" transfer class="pulldown-field">
+                        <template #default>
+                            <vxe-input
+                                :model-value="getCategoryLabel(categoryForm.model.parentId)"
+                                placeholder="请选择上级分类"
+                                readonly
+                                suffix-icon="vxe-icon-caret-down"
+                                class="tree-select-trigger"
+                                @click="toggleTreeSelect('categoryParentSelect')"></vxe-input>
+                        </template>
+                        <template #dropdown>
+                            <div class="tree-select-panel">
+                                <vxe-input
+                                    v-model="treeSelectFilters.parent"
+                                    placeholder="输入关键字过滤"
+                                    clearable
+                                    prefix-icon="vxe-icon-search"
+                                    class="tree-select-search"></vxe-input>
+                                <div class="tree-select-list">
+                                    <vxe-tree
+                                        :data="getTreeSelectData('parent')"
+                                        title-field="categoryName"
+                                        children-field="children"
+                                        key-field="id"
+                                        :default-expand-all="true"
+                                        :expand-on-click-node="false"
+                                        @node-click="handleTreeSelect('parent', $event)">
+                                        <template #title="{ node }">
+                                            <span
+                                                class="tree-select-node"
+                                                :class="{ 'tree-select-node-disabled': !node.isEnabled }"
+                                                @click.stop="handleTreeSelect('parent', node)">
+                                                <span class="tree-select-node-label">
+                                                    {{ node.categoryName || node.categoryCode || '未命名' }}
+                                                </span>
+                                                <small v-if="!node.isEnabled" class="tree-node-flag">禁用</small>
+                                            </span>
+                                        </template>
+                                    </vxe-tree>
+                                </div>
+                            </div>
+                        </template>
+                    </vxe-pulldown>
+                </vxe-form-item>
+                <vxe-form-item field="description" title="描述" span="24">
+                    <vxe-textarea v-model="categoryForm.model.description" placeholder="请输入描述"></vxe-textarea>
+                </vxe-form-item>
+                <vxe-form-item field="sortOrder" title="排序" span="24">
+                    <vxe-input
+                        v-model.number="categoryForm.model.sortOrder"
+                        type="number"
+                        placeholder="请输入排序值"
+                        :min="0"
+                        inputmode="numeric"></vxe-input>
+                </vxe-form-item>
+                <vxe-form-item field="isEnabled" title="启用状态" span="24">
+                    <vxe-switch v-model="categoryForm.model.isEnabled" open-color="#13ce66" close-color="#ff4949"></vxe-switch>
+                </vxe-form-item>
+                <vxe-form-item field="remark" title="备注" span="24">
+                    <vxe-textarea v-model="categoryForm.model.remark" placeholder="请输入备注"></vxe-textarea>
+                </vxe-form-item>
+            </vxe-form>
+            <template #footer>
+                <vxe-button @click="categoryForm.visible = false">取 消</vxe-button>
+                <vxe-button status="primary" @click="saveCategory">保 存</vxe-button>
+            </template>
+        </vxe-modal>
+
+        <vxe-modal v-model="dictForm.visible" :title="dictForm.title" width="520px" destroy-on-close show-footer>
+            <vxe-form :data="dictForm.model" :rules="dictRules" ref="dictFormRef" title-width="100px">
+                <vxe-form-item field="categoryId" title="所属分类" span="24">
+                    <vxe-pulldown ref="dictionaryCategorySelect" trigger="manual" transfer class="pulldown-field">
+                        <template #default>
+                            <vxe-input
+                                :model-value="getCategoryLabel(dictForm.model.categoryId)"
+                                placeholder="请选择所属分类"
+                                readonly
+                                suffix-icon="vxe-icon-caret-down"
+                                class="tree-select-trigger"
+                                @click="toggleTreeSelect('dictionaryCategorySelect')"></vxe-input>
+                        </template>
+                        <template #dropdown>
+                            <div class="tree-select-panel">
+                                <vxe-input
+                                    v-model="treeSelectFilters.dictionary"
+                                    placeholder="输入关键字过滤"
+                                    clearable
+                                    prefix-icon="vxe-icon-search"
+                                    class="tree-select-search"></vxe-input>
+                                <div class="tree-select-list">
+                                    <vxe-tree
+                                        :data="getTreeSelectData('dictionary')"
+                                        title-field="categoryName"
+                                        children-field="children"
+                                        key-field="id"
+                                        :default-expand-all="true"
+                                        :expand-on-click-node="false"
+                                        @node-click="handleTreeSelect('dictionary', $event)">
+                                        <template #title="{ node }">
+                                            <span
+                                                class="tree-select-node"
+                                                :class="{ 'tree-select-node-disabled': !node.isEnabled }"
+                                                @click.stop="handleTreeSelect('dictionary', node)">
+                                                <span class="tree-select-node-label">
+                                                    {{ node.categoryName || node.categoryCode || '未命名' }}
+                                                </span>
+                                                <small v-if="!node.isEnabled" class="tree-node-flag">禁用</small>
+                                            </span>
+                                        </template>
+                                    </vxe-tree>
+                                </div>
+                            </div>
+                        </template>
+                    </vxe-pulldown>
+                </vxe-form-item>
+                <vxe-form-item field="dictCode" title="字典编码" span="24">
+                    <vxe-input v-model="dictForm.model.dictCode" :disabled="!!dictForm.model.id"></vxe-input>
+                </vxe-form-item>
+                <vxe-form-item field="dictName" title="字典名称" span="24">
+                    <vxe-input v-model="dictForm.model.dictName"></vxe-input>
+                </vxe-form-item>
+                <vxe-form-item field="dictValue" title="字典值" span="24">
+                    <vxe-input v-model="dictForm.model.dictValue"></vxe-input>
+                </vxe-form-item>
+                <vxe-form-item field="description" title="描述" span="24">
+                    <vxe-textarea v-model="dictForm.model.description"></vxe-textarea>
+                </vxe-form-item>
+                <vxe-form-item field="sortOrder" title="排序" span="24">
+                    <vxe-input
+                        v-model.number="dictForm.model.sortOrder"
+                        type="number"
+                        placeholder="请输入排序值"
+                        :min="0"
+                        inputmode="numeric"></vxe-input>
+                </vxe-form-item>
+                <vxe-form-item field="isEnabled" title="启用状态" span="24">
+                    <vxe-switch v-model="dictForm.model.isEnabled" open-color="#13ce66" close-color="#ff4949"></vxe-switch>
+                </vxe-form-item>
+                <vxe-form-item field="remark" title="备注" span="24">
+                    <vxe-textarea v-model="dictForm.model.remark"></vxe-textarea>
+                </vxe-form-item>
+            </vxe-form>
+            <template #footer>
+                <vxe-button @click="dictForm.visible = false">取 消</vxe-button>
+                <vxe-button status="primary" @click="saveDictionary">保 存</vxe-button>
+            </template>
+        </vxe-modal>
+    </div>
+
+    <script src="/admin/scripts/lib/vxeui/vue@3.5.16/vue.global.prod.js"></script>
+    <script src="/admin/scripts/lib/vxeui/xe-utils/xe-utils.umd.min.js"></script>
+    <script src="/admin/scripts/lib/axios/axios.min.js"></script>
+    <script src="/admin/scripts/lib/vxeui/vxe-pc-ui@4.10.26/index.umd.min.js"></script>
+    <script src="/admin/scripts/lib/vxeui/vxe-table@4.17.15/index.umd.min.js"></script>
+    <script src="/admin/scripts/dictionaries.js?v=1.0.2"></script>
+</body>
+</html>

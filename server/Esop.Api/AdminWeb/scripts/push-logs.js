@@ -38,7 +38,7 @@
      var headerHeight = $('#filterForm').outerHeight(true);
             
     // 计算内容区域应有的高度
-    var contentHeight = pageHeight - headerHeight; // 预留底部空间  - 80
+    var contentHeight = pageHeight - headerHeight-100; // 预留底部空间  - 80
    // contentHeight = Math.max(contentHeight, 220);
 
     // 将计算后的高度应用到内容区域

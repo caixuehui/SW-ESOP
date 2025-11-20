@@ -13,6 +13,8 @@
    
     <link rel="stylesheet" href="./styles/common.css">
     <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="./styles/viewer.css">
+    <link rel="stylesheet" href="./styles/doc-viewer-core.css">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
     <style>
@@ -100,14 +102,7 @@
         <i class="bi bi-arrow-clockwise"></i>
     </button>
 
-    <!-- 文档预览覆盖层（iframe 嵌入 doc-viewer） -->
-    <div id="viewerOverlay" class="doc-viewer-overlay hidden" aria-hidden="true" role="dialog" aria-label="文档预览" hidden>
-        <iframe id="viewerIframe" class="doc-viewer-frame" title="文档预览" allow="fullscreen" allowfullscreen tabindex="-1"></iframe>
-        <button id="viewerOverlayClose" class="doc-viewer-close" type="button" aria-label="关闭文档预览">
-            <i class="bi bi-x-lg"></i>
-        </button>
-        <div class="doc-viewer-hint" id="viewerOverlayHint">轻触屏幕即可全屏 / 按 ESC 退出</div>
-    </div>
+    <!-- 文档预览覆盖层将由 viewer-overlay.js 模块动态创建 -->
 
     <!-- 工单卡片模板 -->
     <template id="workOrderCardTemplate">
@@ -256,6 +251,7 @@
     <script src="./scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js"></script>
     <script src="./scripts/ui.js"></script>
     <script src="./scripts/api.js"></script>
+    <script src="./scripts/viewer-overlay.js?ts=1698500000000"></script>
     <!-- SignalR 浏览器客户端，带多源降级加载（优先 cdnjs 9.0.6，其次 8.0.7，最后尝试本地文件） -->
     <script>
     (function(){

@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
+using Esop.Api.Models.Dtos;
+using Esop.Api.Models.Dtos.Common;
 using Esop.Api.Services.Interfaces;
 
 namespace Esop.Api.Tests;
@@ -31,7 +34,7 @@ internal class SpyRealtimeNotifier : IRealtimeNotifier
         }
     }
 
-    public Task PushWorkOrdersSnapshotAsync(string deviceCode)
+    public Task PushWorkOrdersSnapshotAsync(string deviceCode, PushLogContext? context = null, IReadOnlyList<WorkOrderDto>? payloadOverride = null)
     {
         if (!string.IsNullOrWhiteSpace(deviceCode))
         {
@@ -44,7 +47,7 @@ internal class SpyRealtimeNotifier : IRealtimeNotifier
         return Task.CompletedTask;
     }
 
-    public Task PushDocsQueueSnapshotAsync(string deviceCode)
+    public Task PushDocsQueueSnapshotAsync(string deviceCode, PushLogContext? context = null, IReadOnlyList<DocQueueItemDto>? payloadOverride = null)
     {
         if (!string.IsNullOrWhiteSpace(deviceCode))
         {
@@ -57,7 +60,7 @@ internal class SpyRealtimeNotifier : IRealtimeNotifier
         return Task.CompletedTask;
     }
 
-    public Task PushWorkOrdersSnapshotByEquipmentAsync(string equipmentNumber)
+    public Task PushWorkOrdersSnapshotByEquipmentAsync(string equipmentNumber, PushLogContext? context = null, IReadOnlyList<WorkOrderDto>? payloadOverride = null)
     {
         if (!string.IsNullOrWhiteSpace(equipmentNumber))
         {
@@ -70,7 +73,7 @@ internal class SpyRealtimeNotifier : IRealtimeNotifier
         return Task.CompletedTask;
     }
 
-    public Task PushDocsQueueByEquipmentAsync(string equipmentNumber)
+    public Task PushDocsQueueByEquipmentAsync(string equipmentNumber, PushLogContext? context = null, IReadOnlyList<DocQueueItemDto>? payloadOverride = null)
     {
         if (!string.IsNullOrWhiteSpace(equipmentNumber))
         {
@@ -79,6 +82,15 @@ internal class SpyRealtimeNotifier : IRealtimeNotifier
                 _docsQueueByEquipment.Add(equipmentNumber);
                 _events.Add($"DocsQueueByEquipment:{equipmentNumber}");
             }
+        }
+        return Task.CompletedTask;
+    }
+
+    public Task ReplayAsync(PushReplayRequest request, CancellationToken cancellationToken = default)
+    {
+        lock (_lock)
+        {
+            _events.Add($"Replay:{request}");
         }
         return Task.CompletedTask;
     }

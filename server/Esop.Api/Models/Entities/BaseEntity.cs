@@ -23,7 +23,7 @@ public class BaseEntity
     /// <summary>
     /// 软删除标记（true 表示已删除）。
     /// </summary>
-    [SugarColumn(IsNullable = false, DefaultValue = "0")]
+    [SugarColumn(ColumnName = "IsDeleted", IsNullable = false, DefaultValue = "0")]
     public bool IsDelete { get; set; }
 
     /// <summary>

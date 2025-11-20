@@ -333,12 +333,47 @@ function bindEvents() {
     
     // 查看文档按钮
     document.getElementById('btnViewDoc').addEventListener('click', () => {
-        if (selectedDoc && selectedDoc.cached) {
-            if (window.UI && UI.info) UI.info('打开文档预览: ' + selectedDoc.name);
-            // 实际环境中这里会打开 doc-viewer.html
-        } else {
-            if (window.UI && UI.warn) UI.warn('文档未缓存，无法预览'); else alert('文档未缓存,无法预览');
+        if (!selectedDoc) {
+            if (window.UI && UI.warn) UI.warn('请先选择一个文档');
+            else alert('请先选择一个文档');
+            return;
         }
+
+        if (!selectedDoc.cached) {
+            if (window.UI && UI.warn) UI.warn('文档未缓存，无法预览');
+            else alert('文档未缓存，无法预览');
+            return;
+        }
+
+        if (window.UI && UI.info) UI.info('打开文档预览: ' + selectedDoc.name);
+
+        if (!window.EsopViewer) {
+            window.location.href = '../doc-viewer.html';
+            return;
+        }
+
+        const docType = (selectedDoc.type || 'DOC').toUpperCase();
+        const documents = [{
+            type: docType,
+            typeName: selectedDoc.typeName || selectedDoc.name || docType,
+            name: selectedDoc.name || docType,
+            url: selectedDoc.url,
+            code: selectedDoc.code,
+            version: selectedDoc.version,
+            sizeKb: typeof selectedDoc.sizeKb === 'number' ? selectedDoc.sizeKb : selectedDoc.size,
+            cached: true
+        }];
+
+        window.EsopViewer.open({
+            documents,
+            defaultType: docType,
+            workOrderMeta: {
+                workOrderNo: selectedDoc.orderNo || selectedDoc.name,
+                productCode: selectedDoc.productCode,
+                productName: selectedDoc.productName
+            },
+            source: 'doc-manager'
+        });
     });
 }
 

@@ -47,5 +47,10 @@ namespace Esop.Api.Models.Dtos.Dictionary
         /// </summary>
         [StringLength(500, ErrorMessage = "备注不能超过500个字符")]
         public string Remark { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 父级分类ID
+        /// </summary>
+        public Guid? ParentId { get; set; }
     }
 }

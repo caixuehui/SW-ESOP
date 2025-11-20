@@ -40,5 +40,10 @@ namespace Esop.Api.Models.Dtos.Dictionary
         /// 是否启用
         /// </summary>
         public bool IsEnabled { get; set; }
+
+        /// <summary>
+        /// 父级分类ID
+        /// </summary>
+        public Guid? ParentId { get; set; }
     }
 }

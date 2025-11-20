@@ -380,7 +380,7 @@ if (!string.IsNullOrEmpty(webRoot))
     var fileServerOptions = new FileServerOptions
     {
         FileProvider = webProvider,
-        RequestPath = "",
+        RequestPath = "",// 根路径
         EnableDefaultFiles = true
     };
     fileServerOptions.StaticFileOptions.FileProvider = webProvider;
@@ -444,9 +444,11 @@ if (adminEnabled && Directory.Exists(adminRoot))
     adminServerOptions.StaticFileOptions.OnPrepareResponse = ctx =>
     {
         var headers = ctx.Context.Response.Headers;
-       headers.CacheControl = app.Environment.IsDevelopment() 
-      ? "no-cache, no-store, must-revalidate" 
-      : "public, max-age=3600";
+        headers.CacheControl = app.Environment.IsDevelopment()
+       ? "no-cache, no-store, must-revalidate"
+       : "public, max-age=3600";
+      
+
         try
         {
             var physical = ctx.File.PhysicalPath;
@@ -462,7 +464,7 @@ if (adminEnabled && Directory.Exists(adminRoot))
     };
 
     app.UseFileServer(adminServerOptions);
-
+   
     // /admin SPA 入口，除 /admin 开头的请求外扩展为 404 返回 AdminWeb/index.html
     app.Use(async (ctx, next) =>
     {

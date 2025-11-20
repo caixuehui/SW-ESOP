@@ -52,6 +52,70 @@ public class DevicesAdminController : ControllerBase
     }
 
     /// <summary>
+    /// 获取终端日志分页列表
+    /// </summary>
+    /// <param name="deviceCode">设备编码</param>
+    /// <param name="level">日志级别</param>
+    /// <param name="eventType">事件类型</param>
+    /// <param name="begin">开始时间</param>
+    /// <param name="end">结束时间</param>
+    /// <param name="page">页码</param>
+    /// <param name="pageSize">页大小</param>
+    /// <response code="200">终端日志分页列表</response>
+    [HttpGet("logs")]
+    [ProducesResponseType(typeof(PagedResult<DeviceLogDtos>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<PagedResult<DeviceLogDtos>>> GetDeviceLogs(
+        [FromQuery] string? deviceCode = null,
+        [FromQuery] string? level = null,
+        [FromQuery] string? eventType = null,
+        [FromQuery] DateTime? begin = null,
+        [FromQuery] DateTime? end = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20)
+    {
+        var query = _db.Queryable<DeviceLogEntity>()
+            .Where(d => !d.IsDeleted);
+
+        if (!string.IsNullOrWhiteSpace(deviceCode))
+            query = query.Where(d => d.DeviceCode.Contains(deviceCode.Trim()));
+
+        if (!string.IsNullOrWhiteSpace(level))
+            query = query.Where(d => d.Level == level);
+
+        if (!string.IsNullOrWhiteSpace(eventType))
+            query = query.Where(d => d.EventType.Contains(eventType.Trim()));
+
+        if (begin.HasValue)
+            query = query.Where(d => d.CreatedAt >= begin.Value);
+
+        if (end.HasValue)
+            query = query.Where(d => d.CreatedAt <= end.Value);
+
+        var total = await query.CountAsync();
+        var items = await query
+            .OrderBy(d => d.CreatedAt, OrderByType.Desc)
+            .ToPageListAsync(page, pageSize);
+
+        return new PagedResult<DeviceLogDtos>
+        {
+            Total = total,
+            PageIndex = page,
+            PageSize = pageSize,
+            Items = items.Select(d => new Esop.Api.Models.Dtos.Admin.DeviceLogDtos
+            {
+                Id = d.Id,
+                DeviceCode = d.DeviceCode ?? string.Empty,
+                Level = d.Level ?? string.Empty,
+                EventType = d.EventType ?? string.Empty,
+                Message = d.Message ?? string.Empty,
+                Data = d.Data,
+                CreatedAt = d.CreatedAt ?? DateTime.MinValue,
+                CreatedBy = d.CreatedBy
+            }).ToList()
+        };
+    }
+
+    /// <summary>
     /// 分页获取已注册设备（不影响原 GET 列表）。
     /// <param name="search">模糊搜索（编码/名称， 可选）</param>
     /// <param name="processType">工序类型（可选）</param>

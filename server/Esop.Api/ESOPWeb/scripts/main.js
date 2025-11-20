@@ -21,18 +21,7 @@ let connectFailStreak = 0;
 function lsNum(key, def){ try{ const v = Number(localStorage.getItem(key)); return isNaN(v)? def : v; } catch { return def; } }
 const OFFLINE_AFTER_FAILS = Math.max(1, Math.floor(lsNum('esop_offline_after_fails', 3))); // 连续失败次数阈值
 let OFFLINE_DELAY_MS = Math.max(0, Math.floor(lsNum('esop_offline_delay_ms', 3000)));   // 离线延时（毫秒），减少“灰一下”闪烁
-// 文档预览覆盖层引用
-let viewerOverlayEl = null;
-let viewerIframeEl = null;
-let viewerOverlayCloseBtn = null;
-let viewerOverlayActive = false;
-let viewerFullscreenPending = false;
-let viewerFullscreenRetryCleanup = null;
-
-function getViewerTargetOrigin() {
-    const origin = window.location.origin;
-    return !origin || origin === 'null' ? '*' : origin;
-}
+// 文档预览覆盖层引用由 EsopViewer 管理
 
 function setHeaderStatus(state){
     headerStatus = state;
@@ -138,7 +127,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 初始化页面
     initPage();
-    setupViewerOverlay();
 
     // 加载工单数据（仅后端，不再使用 Mock）
     loadWorkOrders();
@@ -174,157 +162,14 @@ function initPage() {
     setInterval(updateClock, 1000);
 }
 
-function setupViewerOverlay() {
-    viewerOverlayEl = document.getElementById('viewerOverlay');
-    viewerIframeEl = document.getElementById('viewerIframe');
-    viewerOverlayCloseBtn = document.getElementById('viewerOverlayClose');
-    if (viewerOverlayCloseBtn) {
-        viewerOverlayCloseBtn.addEventListener('click', () => {
-            hideViewerOverlay({ fromButton: true });
-        });
-    }
-
-    window.addEventListener('message', (event) => {
-        if (!event) return;
-        const sameOrigin = event.origin === window.location.origin;
-        const nullOrigin = event.origin === 'null';
-        if (!sameOrigin && !nullOrigin) return;
-        if (viewerIframeEl && event.source && event.source !== viewerIframeEl.contentWindow) return;
-            const payload = event.data;
-            if (!payload || typeof payload !== 'object') return;
-
-            switch (payload.type) {
-                case 'esop-close-doc-viewer':
-                    hideViewerOverlay({ fromIframe: true });
-                    break;
-                case 'esop-viewer-user-gesture':
-                    if (viewerOverlayActive) {
-                        requestViewerFullscreen('viewer-gesture');
-                    }
-                    break;
-                case 'esop-viewer-ready':
-                    if (viewerOverlayActive && viewerFullscreenPending) {
-                        requestViewerFullscreen('viewer-ready');
-                    }
-                    break;
-                default:
-                    break;
-            }
-    });
-
-    document.addEventListener('fullscreenchange', () => {
-        if (document.fullscreenElement) {
-            viewerFullscreenPending = false;
-            clearViewerFullscreenRetry();
-        } else if (viewerOverlayActive && viewerFullscreenPending) {
-            scheduleViewerFullscreenRetry();
-        }
-    });
-}
-
-function clearViewerFullscreenRetry() {
-    if (!viewerFullscreenRetryCleanup) return;
-    viewerFullscreenRetryCleanup();
-    viewerFullscreenRetryCleanup = null;
-}
-
-function scheduleViewerFullscreenRetry() {
-    if (!viewerOverlayEl || viewerFullscreenRetryCleanup) return;
-    const handler = () => {
-        clearViewerFullscreenRetry();
-        requestViewerFullscreen();
-    };
-    const keyHandler = (evt) => {
-        if (evt.key === 'Enter' || evt.key === ' ') {
-            evt.preventDefault();
-            handler();
-        }
-    };
-    viewerOverlayEl.addEventListener('pointerup', handler, { once: true });
-    viewerOverlayEl.addEventListener('click', handler, { once: true });
-    viewerOverlayEl.addEventListener('keydown', keyHandler, { once: true });
-    viewerFullscreenRetryCleanup = () => {
-        viewerOverlayEl.removeEventListener('pointerup', handler);
-        viewerOverlayEl.removeEventListener('click', handler);
-        viewerOverlayEl.removeEventListener('keydown', keyHandler);
-    };
-}
-
-function requestViewerFullscreen(attempt = 'initial') {
-    clearViewerFullscreenRetry();
-    const target = (viewerOverlayEl && typeof viewerOverlayEl.requestFullscreen === 'function')
-        ? viewerOverlayEl
-        : document.documentElement;
-    if (!target || typeof target.requestFullscreen !== 'function') return;
-
-    const activeElement = document.fullscreenElement;
-    if (activeElement) {
-        if (activeElement === target) {
-            viewerFullscreenPending = false;
-            return;
-        }
-        try {
-            const exitResult = document.exitFullscreen?.();
-            viewerFullscreenPending = true;
-            if (exitResult && typeof exitResult.then === 'function') {
-                exitResult
-                    .then(() => {
-                        viewerFullscreenPending = false;
-                        if (!viewerOverlayActive) return;
-                        requestViewerFullscreen('after-exit');
-                    })
-                    .catch((err) => {
-                        viewerFullscreenPending = false;
-                        if (err) console.warn('退出已有全屏失败：', err);
-                    });
-                return;
-            }
-        } catch (exitErr) {
-            console.warn('退出已有全屏失败：', exitErr);
-        }
-    }
-
-    const handleReject = (err) => {
-        if (err && err.name === 'NotAllowedError') {
-            viewerFullscreenPending = true;
-            scheduleViewerFullscreenRetry();
-        } else if (err) {
-            console.warn('进入全屏失败：', err);
-        }
-    };
-
-    viewerFullscreenPending = true;
-    try {
-        const result = target.requestFullscreen();
-        if (result && typeof result.then === 'function') {
-            result
-                .then(() => {
-                    viewerFullscreenPending = false;
-                })
-                .catch((err) => {
-                    viewerFullscreenPending = false;
-                    handleReject(err);
-                });
-        } else {
-            viewerFullscreenPending = false;
-        }
-    } catch (err) {
-        viewerFullscreenPending = false;
-        handleReject(err);
-    }
-}
-
 function updateClock() {
     const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const hour = String(now.getHours()).padStart(2, '0');
-    const minute = String(now.getMinutes()).padStart(2, '0');
-    const second = String(now.getSeconds()).padStart(2, '0');
-    
-    document.getElementById('headerDate').textContent = `${year}-${month}-${day}`;
-    document.getElementById('headerTime').textContent = `${hour}:${minute}:${second}`;
+    const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    const dateEl = document.getElementById('headerDate');
+    const timeEl = document.getElementById('headerTime');
+    if (dateEl) dateEl.textContent = dateStr;
+    if (timeEl) timeEl.textContent = timeStr;
 }
 
 // 加载工单数据（仅后端）
@@ -335,23 +180,22 @@ async function loadWorkOrders() {
     handleWorkOrdersSnapshot(list);
 }
 
-// API -> UI 字段映射（兼容 demo 结构）
-function mapFromApiToUi(dto){
+function mapFromApiToUi(dto) {
     return {
         id: dto.id,
         orderNo: dto.orderNo,
         status: dto.status,
         scheduledDate: dto.scheduledDate,
-        product: {
-            code: dto.product.code,
-            name: dto.product.name,
-            model: dto.product.model,
-            mouldModel: dto.product.mouldModel
-        },
         plannedQty: dto.plannedQty,
         producedQty: dto.producedQty,
         progress: dto.progress,
-        documents: (dto.documents||[]).map(d=>({
+        product: {
+            code: dto.product?.code ?? '-',
+            name: dto.product?.name ?? '-',
+            model: dto.product?.model ?? '-',
+            mouldModel: dto.product?.mouldModel ?? '-'
+        },
+        documents: (dto.documents || []).map(d => ({
             type: d.type,
             typeName: d.typeName,
             code: d.code,
@@ -361,7 +205,8 @@ function mapFromApiToUi(dto){
             progress: d.progress,
             size: d.sizeKb,
             downloadedAt: d.downloadedAt,
-            url: d.url
+            url: d.url,
+            cached: d.cached
         }))
     };
 }
@@ -814,7 +659,7 @@ function bindEvents() {
     // 文档按钮点击事件
     document.querySelectorAll('.doc-btn[data-doc-type]').forEach(btn => {
         btn.addEventListener('click', () => {
-            const docType = btn.dataset.docType;
+            const docType = (btn.dataset.docType || '').toUpperCase();
             let order;
             if (isAutoMode) {
                 const producingIndex = workOrders.findIndex(o => o.status === 'PRODUCING');
@@ -827,14 +672,6 @@ function bindEvents() {
     });
     // 键盘上下键选择工单
     document.addEventListener('keydown', (e) => {
-        if (viewerOverlayActive && e.key === 'Escape') {
-            e.preventDefault();
-            hideViewerOverlay({ fromKey: true });
-            return;
-        }
-        if (viewerOverlayActive) {
-            return;
-        }
         if (e.key === 'ArrowUp') {
             e.preventDefault();
             if (selectedOrderIndex > 0) selectWorkOrder(selectedOrderIndex - 1);
@@ -869,73 +706,47 @@ function bindEvents() {
 
 /// 打开文档查看器
 function openDocumentViewer(order, defaultDocType = null) {
-    if (!order) return;
-    sessionStorage.setItem('currentWorkOrder', JSON.stringify(order));
-    if (defaultDocType) sessionStorage.setItem('defaultDocType', defaultDocType);
-    if (!viewerOverlayEl || !viewerIframeEl) {
-        // 兜底：若覆盖层初始化失败，回退为原页面跳转
+    if (!order || !Array.isArray(order.documents) || order.documents.length === 0) {
+        if (window.UI && UI.warn) UI.warn('当前工单没有可预览的文档');
+        else alert('当前工单没有可预览的文档');
+        return;
+    }
+
+    if (!window.EsopViewer) {
         window.location.href = './doc-viewer.html';
         return;
     }
 
-    viewerOverlayActive = true;
-    viewerOverlayEl.classList.remove('hidden');
-    viewerOverlayEl.removeAttribute('hidden');
-    viewerOverlayEl.setAttribute('aria-hidden', 'false');
-    try {
-        requestViewerFullscreen();
-    } catch (e) {
-        console.warn('进入全屏失败：', e);
+    const documents = order.documents
+        .filter(doc => doc?.url)
+        .map(doc => ({
+            type: (doc.type || 'DOC').toUpperCase(),
+            typeName: doc.typeName || doc.name || doc.type,
+            name: doc.name || doc.typeName || doc.type,
+            url: doc.url,
+            code: doc.code,
+            version: doc.version,
+            sizeKb: doc.size,
+            status: doc.status,
+            cached: doc.cached ?? true
+        }));
+
+    if (!documents.length) {
+        if (window.UI && UI.warn) UI.warn('该工单没有可用的文档链接');
+        else alert('该工单没有可用的文档链接');
+        return;
     }
 
-    if (viewerIframeEl) {
-        const onViewerLoad = () => {
-            try {
-                viewerIframeEl.contentWindow?.postMessage({ type: 'esop-request-fullscreen' }, getViewerTargetOrigin());
-            } catch (postErr) {
-                console.warn('请求文档预览进入全屏失败:', postErr);
-            }
-        };
-        viewerIframeEl.addEventListener('load', onViewerLoad, { once: true });
-    }
-
-    viewerIframeEl.src = `./doc-viewer.html?ts=${Date.now()}`;
-    setTimeout(() => {
-        try { viewerIframeEl.focus({ preventScroll: true }); } catch { /* ignore */ }
-    }, 150);
-}
-
-function hideViewerOverlay(reason = {}) {
-    if (!viewerOverlayActive) return;
-    viewerOverlayActive = false;
-
-    if (viewerIframeEl) {
-        try {
-            viewerIframeEl.contentWindow?.postMessage({ type: 'esop-exit-fullscreen' }, getViewerTargetOrigin());
-        } catch (postErr) {
-            console.warn('通知文档预览退出全屏失败:', postErr);
-        }
-        viewerIframeEl.src = 'about:blank';
-    }
-    if (viewerOverlayEl) {
-        viewerOverlayEl.classList.add('hidden');
-        viewerOverlayEl.setAttribute('aria-hidden', 'true');
-        viewerOverlayEl.setAttribute('hidden', 'hidden');
-    }
-
-    clearViewerFullscreenRetry();
-    viewerFullscreenPending = false;
-
-    try {
-        if (document.fullscreenElement) {
-            document.exitFullscreen().catch(() => { /* ignore */ });
-        }
-    } catch (e) {
-        console.warn('退出全屏失败：', e);
-    }
-
-    sessionStorage.removeItem('defaultDocType');
-    sessionStorage.removeItem('currentWorkOrder');
+    window.EsopViewer.open({
+        documents,
+        defaultType: defaultDocType ? String(defaultDocType).toUpperCase() : null,
+        workOrderMeta: {
+            workOrderNo: order.orderNo,
+            productCode: order.product?.code,
+            productName: order.product?.name
+        },
+        source: 'main'
+    });
 }
 
 function scheduleSignalRReconnect(delayMs) {

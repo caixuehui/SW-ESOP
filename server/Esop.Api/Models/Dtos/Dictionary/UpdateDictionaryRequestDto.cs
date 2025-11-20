@@ -12,6 +12,12 @@ namespace Esop.Api.Models.Dtos.Dictionary
     public class UpdateDictionaryRequestDto
     {
         /// <summary>
+        /// 所属分类
+        /// </summary>
+        [Required(ErrorMessage = "所属分类不能为空")]
+        public Guid CategoryId { get; set; }
+
+        /// <summary>
         /// 字典名称
         /// </summary>
         [Required(ErrorMessage = "字典名称不能为空")]
@@ -21,8 +27,9 @@ namespace Esop.Api.Models.Dtos.Dictionary
         /// <summary>
         /// 字典值
         /// </summary>
+        [Required(ErrorMessage = "字典值不能为空")]
         [StringLength(200, ErrorMessage = "字典值不能超过200个字符")]
-        public string? DictValue { get; set; }
+        public required string DictValue { get; set; }
 
         /// <summary>
         /// 字典描述        

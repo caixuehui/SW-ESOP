@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>终端日志 - ESOP系统</title>
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.min.css?ts=1694500000000">
+  <link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap-icons.min.css?ts=1694500000000">
+  <link rel="stylesheet" href="/admin/scripts/lib/flatpickr/flatpickr.min.css?ts=1694500000000">
+  <link rel="stylesheet" href="/admin/styles/datetime-picker.css?ts=1694500000000">
+    <style>
+        .badge-info { background-color: #17a2b8; }
+        .badge-warning { background-color: #ffc107; color: #212529; }
+        .badge-danger { background-color: #dc3545; }
+        .badge-success { background-color: #28a745; }
+        .badge-secondary { background-color: #6c757d; }
+        
+        .table-container {
+            max-height: calc(100vh - 300px);
+            overflow-y: auto;
+        }
+        
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-3">
+  
+        <!-- 筛选工具栏 -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <form id="filterForm" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">设备编码</label>
+                        <input type="text" class="form-control" id="deviceCode" placeholder="输入设备编码">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">日志级别</label>
+                        <select class="form-select" id="level" title="选择日志级别">
+                            <option value="">全部</option>
+                            <option value="INFO">信息</option>
+                            <option value="WARN">警告</option>
+                            <option value="ERROR">错误</option>
+                            <option value="DEBUG">调试</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">事件类型</label>
+                        <input type="text" class="form-control" id="eventType" placeholder="输入事件类型">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">时间范围</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control datetime-picker" id="beginTime" placeholder="开始时间" data-datetime-picker>
+                            <span class="input-group-text">至</span>
+                            <input type="text" class="form-control datetime-picker" id="endTime" placeholder="结束时间" data-datetime-picker>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-primary" id="btnSearch">
+                                <i class="bi bi-search me-1"></i>查询
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" id="btnReset">
+                                <i class="bi bi-arrow-clockwise me-1"></i>重置
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 数据表格 -->
+        <div class="card">
+            <div class="card-body position-relative">
+                <div class="table-responsive table-container">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="80">ID</th>
+                                <th width="120">设备编码</th>
+                                <th width="100">日志级别</th>
+                                <th width="150">事件类型</th>
+                                <th>日志消息</th>
+                                <th width="150">附加数据</th>
+                                <th width="180">创建时间</th>
+                                <th width="100">创建人</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logTableBody">
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox display-4 d-block mb-2"></i>
+                                    暂无数据
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- 加载遮罩 -->
+                <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">加载中...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分页控件 -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="text-muted small" id="pageInfo">
+                第 <span id="currentPage">0</span> 页，共 <span id="totalPages">0</span> 页，总计 <span id="totalRecords">0</span> 条记录
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <select class="form-select form-select-sm" id="pageSize" title="选择每页显示数量" style="width: auto;">
+                    <option value="10">10条/页</option>
+                    <option value="20" selected>20条/页</option>
+                    <option value="50">50条/页</option>
+                    <option value="100">100条/页</option>
+                </select>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0" id="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" id="prevPage">上一页</a>
+                        </li>
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" id="nextPage">下一页</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin/scripts/lib/jquery/jquery-3.7.1.min.js?ts=1694500000000"></script>
+  <script src="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.bundle.min.js?ts=1694500000000"></script>
+  <script src="/admin/scripts/lib/flatpickr/flatpickr.min.js?ts=1694500000000"></script>
+  <script src="/admin/scripts/lib/flatpickr/l10n/zh.js?ts=1694500000000"></script>
+  <script src="/admin/scripts/datetime-picker.js?ts=1694500000000"></script>
+  <script src="/admin/scripts/ui.js?ts=1694500000000"></script>
+    <script src="/admin/scripts/device-logs.js?ts=1694500000000"></script>
+</body>
+</html>

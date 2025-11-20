@@ -44,12 +44,20 @@ namespace Esop.Api.Models.Dtos.Dictionary
         /// </summary>
         public bool IsEnabled { get; set; }
 
-    
+        /// <summary>
+        /// 父级分类ID
+        /// </summary>
+        public Guid? ParentId { get; set; }
 
         /// <summary>
         /// 创建时间
         /// </summary>
         public DateTime CreatedAt { get; set; }
+
+        /// <summary>
+        /// 子分类列表
+        /// </summary>
+        public List<DictionaryCategoryResponseDto>? Children { get; set; }
 
         /// <summary>
         /// 更新时间

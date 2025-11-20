@@ -526,3 +526,4 @@ D:\ESOP\SW-ESOP\server\Esop.Api.Tests\obj\Debug\net8.0\refint\Esop.Api.Tests.dll
 D:\ESOP\SW-ESOP\server\Esop.Api.Tests\obj\Debug\net8.0\Esop.Api.Tests.pdb
 D:\ESOP\SW-ESOP\server\Esop.Api.Tests\obj\Debug\net8.0\Esop.Api.Tests.genruntimeconfig.cache
 D:\ESOP\SW-ESOP\server\Esop.Api.Tests\obj\Debug\net8.0\ref\Esop.Api.Tests.dll
+D:\ESOP\SW-ESOP\server\Esop.Api.Tests\obj\Debug\net8.0\Esop.Api.Tests.sourcelink.json

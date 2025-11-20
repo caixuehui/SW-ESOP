@@ -104,5 +104,11 @@ namespace Esop.Api.Services.Interfaces.Dictionary
         /// </summary>
 
         Task<List<DictionaryResponseDto>> GetDictionariesByCategoryCodeAsync(string categoryCode, bool? isEnabled = null);
+
+        /// <summary>
+        /// 异步获取字典分类树形结构。
+        /// <returns>包含树形结构的字典分类列表。</returns>
+        /// </summary>
+        Task<List<DictionaryCategoryResponseDto>> GetCategoryTreeAsync();
     }
 }

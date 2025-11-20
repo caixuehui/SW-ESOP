@@ -41,6 +41,12 @@ public class DictionaryCategory : BaseEntity
     public bool IsEnabled { get; set; }
 
     /// <summary>
+    /// 父级分类ID，用于构建树形结构。
+    /// </summary>
+    [SugarColumn(IsNullable = true)]
+    public Guid? ParentId { get; set; }
+
+    /// <summary>
     /// 该分类下的字典条目列表。
     /// </summary>
     [Navigate(NavigateType.OneToMany, nameof(Dictionary.CategoryId))]

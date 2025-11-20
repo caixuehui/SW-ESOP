@@ -1,0 +1,209 @@
+/* 极简全屏文档预览样式 */
+
+.viewer-overlay {
+    position: fixed;
+    inset: 0;
+    background: #050505;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    z-index: 3000;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.viewer-overlay.active {
+    opacity: 1;
+}
+.viewer-overlay * {
+    box-sizing: border-box;
+}
+
+.viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(90deg, rgba(10, 10, 10, 0.9), rgba(15, 23, 42, 0.8));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 1rem;
+}
+.viewer-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.viewer-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.viewer-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+.viewer-doc-type {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.7);
+}
+.viewer-doc-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+.viewer-meta {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+.viewer-close-btn {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+.viewer-close-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.viewer-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.viewer-tabs.hidden {
+    display: none;
+}
+.viewer-tab {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: #fff;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.viewer-tab.active {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+.viewer-tab:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.viewer-indicator.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.viewer-stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+.viewer-pages {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    padding: 1.5rem;
+    scroll-behavior: smooth;
+    touch-action: pan-y pinch-zoom;
+}
+.viewer-pages canvas {
+    display: block;
+    margin: 0 auto 1.25rem;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    border-radius: 4px;
+    background: #fff;
+}
+.viewer-image-wrapper img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    background: #0f172a;
+}
+.viewer-placeholder,
+.viewer-error {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    gap: 0.75rem;
+}
+.viewer-placeholder i,
+.viewer-error i {
+    font-size: 3rem;
+}
+.viewer-placeholder .spin,
+.viewer-error .spin {
+    display: inline-block;
+    animation: viewer-spin 1s linear infinite;
+}
+
+.viewer-hint {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+.viewer-hint.hidden {
+    opacity: 0;
+}
+
+.viewer-indicator {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.45);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .viewer-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .viewer-header-right {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    .viewer-close-btn {
+        align-self: flex-end;
+    }
+    .viewer-pages {
+        padding: 1rem;
+    }
+}
+
+@keyframes viewer-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

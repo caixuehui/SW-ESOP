@@ -25,26 +25,29 @@ self.addEventListener('fetch', event => {
   const { request } = event;
   if (request.method !== 'GET') return;
 
-  // 对AdminWeb资源使用网络优先策略
-  if (event.request.url.includes('/admin/')) { 
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request))
-    );
-    return ;
-
-  }
-
   const url = new URL(request.url);
   const isSameOrigin = url.origin === self.location.origin;
   const isApiRequest = url.pathname.startsWith('/api/') || url.pathname.startsWith('/hubs/') || url.pathname.startsWith('/signalr');
   const hasBypassParam = url.searchParams.has('ts') || url.searchParams.has('_');
 
+  // 优先处理API请求和跨域请求
   if (!isSameOrigin || isApiRequest || hasBypassParam) {
     event.respondWith(
       fetch(request).catch(() => caches.match(request))
     );
     return;
   }
+
+  // 对AdminWeb资源使用网络优先策略（排除API请求）
+  if (event.request.url.includes('/admin/') && !isApiRequest) { 
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+
+
 
   event.respondWith(
     caches.match(request).then(cached => cached || fetch(request).then(response => {

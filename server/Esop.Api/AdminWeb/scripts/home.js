@@ -14,6 +14,9 @@
   syncjobs: { id: 'syncjobs', title: '同步作业管理', icon: 'bi-arrow-repeat', url: '/admin/LogManage/sync-jobs.html' },
     'process-equip': { id: 'process-equip', title: '工序设备管理', icon: 'bi-diagram-3', url: '/admin/Process/process-equipments.html' },
     'process-types': { id: 'process-types', title: '工序管理', icon: 'bi-collection', url: '/admin/Process/process-types.html' },
+    'LogManage/device-logs.html': { id: 'LogManage/device-logs.html', title: '终端日志', icon: 'bi-phone', url: '/admin/LogManage/device-logs.html' },
+    'LogManage/sync-job-logs.html': { id: 'LogManage/sync-job-logs.html', title: '同步作业日志', icon: 'bi-journal-text', url: '/admin/LogManage/sync-job-logs.html' },
+    dictionaries: { id: 'dictionaries', title: '数据字典', icon: 'bi-journal-bookmark', url: '/admin/Dictionary/dictionaries.html' },
     settings: { id: 'settings', title: '系统设置', icon: 'bi-gear', type: 'internal-settings' }
   };
 
