@@ -115,7 +115,7 @@
         <member name="M:Esop.Api.Controllers.Admin.DictionariesAdminController.RequireAdmin">
             <summary>
             要求管理员权限
-            </summary>
+            </summary>dictionaries
         </member>
         <member name="M:Esop.Api.Controllers.Admin.DictionariesAdminController.List(System.Nullable{System.Guid},System.String,System.Nullable{System.Boolean})">
             <summary>
@@ -559,6 +559,116 @@
             <returns></returns>
             </summary>
         </member>
+        <member name="T:Esop.Api.Controllers.AuthController">
+            <summary>
+            认证控制器
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.AuthController.Login(Esop.Api.Models.Dtos.LoginRequestDto)">
+            <summary>
+            用户登录
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.AuthController.Logout">
+            <summary>
+            用户登出
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.AuthController.RefreshToken(Esop.Api.Models.Dtos.RefreshTokenRequestDto)">
+            <summary>
+            刷新令牌
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.AuthController.GetCurrentUser">
+            <summary>
+            获取当前用户信息
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.AuthController.GetCurrentUserPermissions">
+            <summary>
+            获取当前用户权限列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.AuthController.GetCurrentUserMenus">
+            <summary>
+            获取当前用户菜单列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.AuthController.ValidatePermission(System.String)">
+            <summary>
+            验证用户权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.AuthController.ForceLogout(Esop.Api.Models.Dtos.ForceLogoutRequestDto)">
+            <summary>
+            强制下线用户
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.AuthController.ValidatePassword(Esop.Api.Models.Dtos.ValidatePasswordRequestDto)">
+            <summary>
+            验证密码强度
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Controllers.DepartmentController">
+            <summary>
+            部门管理控制器
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.CreateDepartment(Esop.Api.Models.Dtos.CreateDepartmentDto)">
+            <summary>
+            创建部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.UpdateDepartment(System.Guid,Esop.Api.Models.Dtos.UpdateDepartmentDto)">
+            <summary>
+            更新部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.DeleteDepartment(System.Guid)">
+            <summary>
+            删除部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.GetDepartment(System.Guid)">
+            <summary>
+            获取部门详情
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.GetDepartments(Esop.Api.Models.Dtos.DepartmentQueryDto)">
+            <summary>
+            获取部门列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.GetDepartmentTree">
+            <summary>
+            获取部门树形结构
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.GetDepartmentUsers(System.Guid)">
+            <summary>
+            获取部门用户列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.MoveDepartment(System.Guid,Esop.Api.Models.Dtos.MoveDepartmentDto)">
+            <summary>
+            移动部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.SetDepartmentStatus(System.Guid,Esop.Api.Models.Dtos.SetDepartmentStatusDto)">
+            <summary>
+            设置部门状态
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.GetDepartmentPath(System.Guid)">
+            <summary>
+            获取部门路径
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.DepartmentController.GetUserDepartments(System.Guid)">
+            <summary>
+            获取用户所属部门
+            </summary>
+        </member>
         <member name="T:Esop.Api.Controllers.DevicesController">
             <summary>
             ESOP 设备管理控制器。
@@ -682,6 +792,121 @@
             <response code="202">已接受，日志写入成功</response>
             </summary>
         </member>
+        <member name="T:Esop.Api.Controllers.MenuController">
+            <summary>
+            菜单管理控制器
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.CreateMenu(Esop.Api.Models.Dtos.CreateMenuDto)">
+            <summary>
+            创建菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.UpdateMenu(System.Int32,Esop.Api.Models.Dtos.UpdateMenuDto)">
+            <summary>
+            更新菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.DeleteMenu(System.Guid)">
+            <summary>
+            删除菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.GetMenu(System.Guid)">
+            <summary>
+            获取菜单详情
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.GetMenus(Esop.Api.Models.Dtos.MenuQueryDto)">
+            <summary>
+            获取菜单列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.GetUserMenuTree(System.Guid)">
+            <summary>
+            获取用户菜单树
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.GetRoleMenuTree(System.Guid)">
+            <summary>
+            获取角色菜单树
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.SetMenuStatus(System.Guid,Esop.Api.Models.Dtos.SetMenuStatusDto)">
+            <summary>
+            设置菜单状态
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.ValidateMenuAccess(System.Guid,System.String)">
+            <summary>
+            验证菜单访问权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.MenuController.GetMenuPath(System.Guid)">
+            <summary>
+            获取菜单路径
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Controllers.PermissionController">
+            <summary>
+            权限管理控制器
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.CreatePermission(Esop.Api.Models.Dtos.CreatePermissionDto)">
+            <summary>
+            创建权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.UpdatePermission(System.Int32,Esop.Api.Models.Dtos.UpdatePermissionDto)">
+            <summary>
+            更新权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.DeletePermission(System.Guid)">
+            <summary>
+            删除权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.GetPermission(System.Guid)">
+            <summary>
+            获取权限详情
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.GetPermissions(Esop.Api.Models.Dtos.PermissionQueryDto)">
+            <summary>
+            获取权限列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.GetPermissionsByType(System.String)">
+            <summary>
+            根据类型获取权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.GetPermissionsByMenu(System.Guid)">
+            <summary>
+            根据菜单获取权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.GetPermissionsByRole(System.Guid)">
+            <summary>
+            根据角色获取权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.GetPermissionsByUser(System.Guid)">
+            <summary>
+            根据用户获取权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.ValidateUserPermission(System.Guid,System.String)">
+            <summary>
+            验证用户权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.PermissionController.SetPermissionStatus(System.Guid,Esop.Api.Models.Dtos.SetPermissionStatusDto)">
+            <summary>
+            设置权限状态
+            </summary>
+        </member>
         <member name="T:Esop.Api.Controllers.PollingController">
             <summary>
             轮询控制器（长轮询和定期轮询）
@@ -770,6 +995,66 @@
             <response code="400">如果 processType 为空</response>
             </summary>
         </member>
+        <member name="T:Esop.Api.Controllers.RoleController">
+            <summary>
+            角色管理控制器
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.CreateRole(Esop.Api.Models.Dtos.CreateRoleDto)">
+            <summary>
+            创建角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.UpdateRole(System.Guid,Esop.Api.Models.Dtos.UpdateRoleDto)">
+            <summary>
+            更新角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.DeleteRole(System.Guid)">
+            <summary>
+            删除角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.GetRole(System.Guid)">
+            <summary>
+            获取角色详情
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.GetRoles(Esop.Api.Models.Dtos.RoleQueryDto)">
+            <summary>
+            获取角色列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.AssignRolePermissions(System.Guid,Esop.Api.Models.Dtos.RolePermissionAssignmentDto)">
+            <summary>
+            分配角色权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.AssignRoleMenus(System.Guid,Esop.Api.Models.Dtos.RoleMenuAssignmentDto)">
+            <summary>
+            分配角色菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.GetRolePermissions(System.Guid)">
+            <summary>
+            获取角色权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.GetRoleMenus(System.Guid)">
+            <summary>
+            获取角色菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.GetRoleUsers(System.Guid)">
+            <summary>
+            获取角色用户列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.RoleController.SetRoleStatus(System.Guid,Esop.Api.Models.Dtos.SetRoleStatusDto)">
+            <summary>
+            设置角色状态
+            </summary>
+        </member>
         <member name="T:Esop.Api.Controllers.SseController">
             <summary>
             SSE (Server-Sent Events) 服务器发送事件接口
@@ -818,6 +1103,66 @@
         <member name="T:Esop.Api.Controllers.SseMessage">
             <summary>
             SSE消息
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Controllers.UserController">
+            <summary>
+            用户管理控制器
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.CreateUser(Esop.Api.Models.Dtos.CreateUserDto)">
+            <summary>
+            创建用户
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.UpdateUser(System.Guid,Esop.Api.Models.Dtos.UpdateUserDto)">
+            <summary>
+            更新用户
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.DeleteUser(System.Guid)">
+            <summary>
+            删除用户
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.GetUser(System.Guid)">
+            <summary>
+            获取用户详情
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.GetUsers(Esop.Api.Models.Dtos.UserQueryDto)">
+            <summary>
+            获取用户列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.ResetPassword(System.Guid)">
+            <summary>
+            重置用户密码
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.ChangePassword(System.Guid,Esop.Api.Models.Dtos.ChangePasswordDto)">
+            <summary>
+            修改用户密码
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.SetUserStatus(System.Guid,Esop.Api.Models.Dtos.SetUserStatusDto)">
+            <summary>
+            设置用户状态
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.AssignUserRoles(System.Guid,Esop.Api.Models.Dtos.UserRoleAssignmentDto)">
+            <summary>
+            分配用户角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.GetUserPermissions(System.Guid)">
+            <summary>
+            获取用户权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Controllers.UserController.ValidateUserLogin(Esop.Api.Models.Dtos.LoginRequestDto)">
+            <summary>
+            验证用户登录
             </summary>
         </member>
         <member name="T:Esop.Api.Controllers.WorkOrdersController">
@@ -2084,6 +2429,46 @@
             变更原因，写入 WorkOrderVersions 履历。
             </summary>
         </member>
+        <member name="T:Esop.Api.Models.Dtos.RefreshTokenRequestDto">
+            <summary>
+            刷新令牌请求DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RefreshTokenRequestDto.RefreshToken">
+            <summary>
+            刷新令牌
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.ForceLogoutRequestDto">
+            <summary>
+            强制登出请求DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ForceLogoutRequestDto.UserId">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ForceLogoutRequestDto.Reason">
+            <summary>
+            登出原因
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.ValidatePasswordRequestDto">
+            <summary>
+            验证密码请求DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ValidatePasswordRequestDto.UserId">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ValidatePasswordRequestDto.Password">
+            <summary>
+            密码
+            </summary>
+        </member>
         <member name="T:Esop.Api.Models.Dtos.Common.PagedResult`1">
             <summary>
             分页结果模型
@@ -2122,6 +2507,201 @@
         <member name="P:Esop.Api.Models.Dtos.Common.PushLogContext.CreatedLogIds">
             <summary>
             已创建的推送日志 Id 列表（用于返回调用方做进一步追踪）。
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.CreateDepartmentDto">
+            <summary>
+            部门创建DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateDepartmentDto.DepartmentCode">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateDepartmentDto.DepartmentName">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateDepartmentDto.ParentId">
+            <summary>
+            上级部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateDepartmentDto.Description">
+            <summary>
+            部门描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateDepartmentDto.SortOrder">
+            <summary>
+            排序号
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.UpdateDepartmentDto">
+            <summary>
+            部门更新DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateDepartmentDto.Id">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateDepartmentDto.DepartmentName">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateDepartmentDto.ParentId">
+            <summary>
+            上级部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateDepartmentDto.Description">
+            <summary>
+            部门描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateDepartmentDto.SortOrder">
+            <summary>
+            排序号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateDepartmentDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.DepartmentDto">
+            <summary>
+            部门信息DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.Id">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.DepartmentCode">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.DepartmentName">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.ParentId">
+            <summary>
+            上级部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.ParentName">
+            <summary>
+            上级部门名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.Description">
+            <summary>
+            部门描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.SortOrder">
+            <summary>
+            排序号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.CreatedAt">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.UpdatedAt">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.Children">
+            <summary>
+            子部门列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentDto.UserCount">
+            <summary>
+            用户数量
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.DepartmentQueryDto">
+            <summary>
+            部门查询DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentQueryDto.DepartmentCode">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentQueryDto.DepartmentName">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentQueryDto.ParentId">
+            <summary>
+            上级部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentQueryDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentQueryDto.PageIndex">
+            <summary>
+            页码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.DepartmentQueryDto.PageSize">
+            <summary>
+            页大小
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.SetDepartmentStatusDto">
+            <summary>
+            设置部门状态DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetDepartmentStatusDto.DepartmentId">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetDepartmentStatusDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.MoveDepartmentDto">
+            <summary>
+            移动部门DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MoveDepartmentDto.DepartmentId">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MoveDepartmentDto.NewParentId">
+            <summary>
+            新的上级部门ID
             </summary>
         </member>
         <member name="T:Esop.Api.Models.Dtos.DeviceSuggestDto">
@@ -2539,6 +3119,486 @@
             是否启用
             </summary>
         </member>
+        <member name="T:Esop.Api.Models.Dtos.CreateMenuDto">
+            <summary>
+            菜单创建DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.MenuCode">
+            <summary>
+            菜单编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.MenuName">
+            <summary>
+            菜单名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.ParentId">
+            <summary>
+            上级菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.MenuPath">
+            <summary>
+            菜单路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.MenuIcon">
+            <summary>
+            菜单图标
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.MenuType">
+            <summary>
+            菜单类型 (1:目录, 2:菜单, 3:按钮)
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.SortOrder">
+            <summary>
+            排序号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.RoutePath">
+            <summary>
+            路由路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.Icon">
+            <summary>
+            图标
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.Description">
+            <summary>
+            菜单描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateMenuDto.IsVisible">
+            <summary>
+            是否显示
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.UpdateMenuDto">
+            <summary>
+            菜单更新DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.Id">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.MenuName">
+            <summary>
+            菜单名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.ParentId">
+            <summary>
+            上级菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.MenuPath">
+            <summary>
+            菜单路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.MenuIcon">
+            <summary>
+            菜单图标
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.MenuType">
+            <summary>
+            菜单类型
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.SortOrder">
+            <summary>
+            排序号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.Description">
+            <summary>
+            菜单描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateMenuDto.IsVisible">
+            <summary>
+            是否显示
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.MenuDto">
+            <summary>
+            菜单信息DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.Id">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.MenuCode">
+            <summary>
+            菜单编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.MenuName">
+            <summary>
+            菜单名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.ParentId">
+            <summary>
+            上级菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.ParentName">
+            <summary>
+            上级菜单名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.MenuPath">
+            <summary>
+            菜单路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.MenuIcon">
+            <summary>
+            菜单图标
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.MenuType">
+            <summary>
+            菜单类型
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.SortOrder">
+            <summary>
+            排序号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.Description">
+            <summary>
+            菜单描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.IsVisible">
+            <summary>
+            是否显示
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.CreatedAt">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.UpdatedAt">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.Children">
+            <summary>
+            子菜单列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.Permissions">
+            <summary>
+            权限列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuDto.RoleCount">
+            <summary>
+            角色数量
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.MenuQueryDto">
+            <summary>
+            菜单查询DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuQueryDto.MenuCode">
+            <summary>
+            菜单编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuQueryDto.MenuName">
+            <summary>
+            菜单名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuQueryDto.MenuType">
+            <summary>
+            菜单类型
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuQueryDto.ParentId">
+            <summary>
+            上级菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuQueryDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuQueryDto.IsVisible">
+            <summary>
+            是否显示
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuQueryDto.PageIndex">
+            <summary>
+            页码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.MenuQueryDto.PageSize">
+            <summary>
+            页大小
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.SetMenuStatusDto">
+            <summary>
+            设置菜单状态DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetMenuStatusDto.MenuId">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetMenuStatusDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.CreatePermissionDto">
+            <summary>
+            权限创建DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreatePermissionDto.PermissionCode">
+            <summary>
+            权限编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreatePermissionDto.PermissionName">
+            <summary>
+            权限名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreatePermissionDto.PermissionType">
+            <summary>
+            权限类型 (1:菜单权限, 2:按钮权限, 3:数据权限)
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreatePermissionDto.MenuId">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreatePermissionDto.Description">
+            <summary>
+            权限描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreatePermissionDto.ApiPath">
+            <summary>
+            API路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreatePermissionDto.HttpMethod">
+            <summary>
+            HTTP方法
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreatePermissionDto.UpdatedBy">
+            <summary>
+            更新人
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.UpdatePermissionDto">
+            <summary>
+            权限更新DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdatePermissionDto.Id">
+            <summary>
+            权限ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdatePermissionDto.PermissionName">
+            <summary>
+            权限名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdatePermissionDto.PermissionType">
+            <summary>
+            权限类型
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdatePermissionDto.MenuId">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdatePermissionDto.Description">
+            <summary>
+            权限描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdatePermissionDto.ApiPath">
+            <summary>
+            API路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdatePermissionDto.HttpMethod">
+            <summary>
+            HTTP方法
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdatePermissionDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.PermissionDto">
+            <summary>
+            权限信息DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.Id">
+            <summary>
+            权限ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.PermissionCode">
+            <summary>
+            权限编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.PermissionName">
+            <summary>
+            权限名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.PermissionType">
+            <summary>
+            权限类型
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.MenuId">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.MenuName">
+            <summary>
+            菜单名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.Description">
+            <summary>
+            权限描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.ApiPath">
+            <summary>
+            API路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.HttpMethod">
+            <summary>
+            HTTP方法
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.CreatedAt">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.UpdatedAt">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionDto.RoleCount">
+            <summary>
+            角色数量
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.PermissionQueryDto">
+            <summary>
+            权限查询DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionQueryDto.PermissionCode">
+            <summary>
+            权限编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionQueryDto.PermissionName">
+            <summary>
+            权限名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionQueryDto.PermissionType">
+            <summary>
+            权限类型
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionQueryDto.MenuId">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionQueryDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionQueryDto.PageIndex">
+            <summary>
+            页码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PermissionQueryDto.PageSize">
+            <summary>
+            页大小
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.SetPermissionStatusDto">
+            <summary>
+            设置权限状态DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetPermissionStatusDto.PermissionId">
+            <summary>
+            权限ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetPermissionStatusDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
         <member name="T:Esop.Api.Models.Dtos.ProcessTypeDto">
             <summary>
             工序类型 DTO。
@@ -2577,6 +3637,601 @@
         <member name="P:Esop.Api.Models.Dtos.ProcessEquipmentDto.IsBound">
             <summary>
             是否绑定，例如 是否已绑定到该工序 等
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.CreateRoleDto">
+            <summary>
+            角色创建DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateRoleDto.RoleCode">
+            <summary>
+            角色编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateRoleDto.RoleName">
+            <summary>
+            角色名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateRoleDto.RoleType">
+            <summary>
+            角色类型 (1:系统角色, 2:自定义角色)
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateRoleDto.Description">
+            <summary>
+            角色描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateRoleDto.PermissionIds">
+            <summary>
+            权限ID列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateRoleDto.MenuIds">
+            <summary>
+            菜单ID列表
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.UpdateRoleDto">
+            <summary>
+            角色更新DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateRoleDto.Id">
+            <summary>
+            角色ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateRoleDto.RoleName">
+            <summary>
+            角色名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateRoleDto.RoleType">
+            <summary>
+            角色类型 (1:系统角色, 2:自定义角色)
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateRoleDto.Description">
+            <summary>
+            角色描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateRoleDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateRoleDto.PermissionIds">
+            <summary>
+            权限ID列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateRoleDto.MenuIds">
+            <summary>
+            菜单ID列表
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.RoleDto">
+            <summary>
+            角色信息DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.Id">
+            <summary>
+            角色ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.RoleCode">
+            <summary>
+            角色编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.RoleName">
+            <summary>
+            角色名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.RoleType">
+            <summary>
+            角色类型
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.Description">
+            <summary>
+            角色描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.CreatedAt">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.UpdatedAt">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.Permissions">
+            <summary>
+            权限列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.Menus">
+            <summary>
+            菜单列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleDto.UserCount">
+            <summary>
+            用户数量
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.RoleQueryDto">
+            <summary>
+            角色查询DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleQueryDto.RoleCode">
+            <summary>
+            角色编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleQueryDto.RoleName">
+            <summary>
+            角色名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleQueryDto.RoleType">
+            <summary>
+            角色类型
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleQueryDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleQueryDto.PageIndex">
+            <summary>
+            页码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleQueryDto.PageSize">
+            <summary>
+            页大小
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.SetRoleStatusDto">
+            <summary>
+            设置角色状态DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetRoleStatusDto.RoleId">
+            <summary>
+            角色ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetRoleStatusDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.CreateUserDto">
+            <summary>
+            用户创建DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateUserDto.UserName">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateUserDto.Password">
+            <summary>
+            密码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateUserDto.Email">
+            <summary>
+            邮箱
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateUserDto.PhoneNumber">
+            <summary>
+            手机号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateUserDto.RealName">
+            <summary>
+            真实姓名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateUserDto.DepartmentId">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateUserDto.DisplayName">
+            <summary>
+            显示名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateUserDto.Phone">
+            <summary>
+            手机号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.CreateUserDto.Remark">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.UpdateUserDto">
+            <summary>
+            用户更新DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateUserDto.Id">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateUserDto.Email">
+            <summary>
+            邮箱
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateUserDto.PhoneNumber">
+            <summary>
+            手机号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateUserDto.RealName">
+            <summary>
+            真实姓名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateUserDto.DepartmentId">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateUserDto.Remark">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UpdateUserDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.UserDto">
+            <summary>
+            用户信息DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.Id">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.UserName">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.Email">
+            <summary>
+            邮箱
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.PhoneNumber">
+            <summary>
+            手机号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.RealName">
+            <summary>
+            真实姓名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.DepartmentId">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.DepartmentName">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.Remark">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.CreatedAt">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.UpdatedAt">
+            <summary>
+            更新时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserDto.Roles">
+            <summary>
+            角色列表
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.ChangePasswordDto">
+            <summary>
+            修改密码DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ChangePasswordDto.UserId">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ChangePasswordDto.NewPassword">
+            <summary>
+            新密码
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.UserQueryDto">
+            <summary>
+            用户查询DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserQueryDto.UserName">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserQueryDto.RealName">
+            <summary>
+            真实姓名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserQueryDto.DepartmentId">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserQueryDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserQueryDto.PageIndex">
+            <summary>
+            页码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserQueryDto.PageSize">
+            <summary>
+            页大小
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.SetUserStatusDto">
+            <summary>
+            设置用户状态DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetUserStatusDto.UserId">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.SetUserStatusDto.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.UserPermissionDto">
+            <summary>
+            用户权限信息DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserPermissionDto.UserId">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserPermissionDto.UserName">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserPermissionDto.RealName">
+            <summary>
+            真实姓名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserPermissionDto.DepartmentId">
+            <summary>
+            部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserPermissionDto.DepartmentName">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserPermissionDto.Roles">
+            <summary>
+            角色列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserPermissionDto.Permissions">
+            <summary>
+            权限列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserPermissionDto.Menus">
+            <summary>
+            菜单列表
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.UserRoleAssignmentDto">
+            <summary>
+            用户角色分配DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserRoleAssignmentDto.UserId">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.UserRoleAssignmentDto.RoleIds">
+            <summary>
+            角色ID列表
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.RolePermissionAssignmentDto">
+            <summary>
+            角色权限分配DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RolePermissionAssignmentDto.RoleId">
+            <summary>
+            角色ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RolePermissionAssignmentDto.PermissionIds">
+            <summary>
+            权限ID列表
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.RoleMenuAssignmentDto">
+            <summary>
+            角色菜单分配DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleMenuAssignmentDto.RoleId">
+            <summary>
+            角色ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.RoleMenuAssignmentDto.MenuIds">
+            <summary>
+            菜单ID列表
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.LoginRequestDto">
+            <summary>
+            登录请求DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.LoginRequestDto.UserName">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.LoginRequestDto.Password">
+            <summary>
+            密码
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.LoginResponseDto">
+            <summary>
+            登录响应DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.LoginResponseDto.AccessToken">
+            <summary>
+            访问令牌
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.LoginResponseDto.RefreshToken">
+            <summary>
+            刷新令牌
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.LoginResponseDto.ExpiresAt">
+            <summary>
+            过期时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.LoginResponseDto.User">
+            <summary>
+            用户信息
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.LoginResponseDto.Permissions">
+            <summary>
+            权限信息
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.ApiResponseDto`1">
+            <summary>
+            通用响应DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ApiResponseDto`1.Success">
+            <summary>
+            是否成功
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ApiResponseDto`1.Message">
+            <summary>
+            消息
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ApiResponseDto`1.Data">
+            <summary>
+            数据
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.ApiResponseDto`1.ErrorCode">
+            <summary>
+            错误代码
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Dtos.PagedResponseDto`1">
+            <summary>
+            分页响应DTO
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PagedResponseDto`1.Items">
+            <summary>
+            数据列表
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PagedResponseDto`1.TotalCount">
+            <summary>
+            总记录数
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PagedResponseDto`1.PageIndex">
+            <summary>
+            当前页码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PagedResponseDto`1.PageSize">
+            <summary>
+            页大小
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Dtos.PagedResponseDto`1.TotalPages">
+            <summary>
+            总页数
             </summary>
         </member>
         <member name="T:Esop.Api.Models.Dtos.WorkOrderDto">
@@ -2828,6 +4483,61 @@
         <member name="P:Esop.Api.Models.Entities.BaseEntity.UpdatedAt">
             <summary>
             更新时间（UTC）。
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Entities.Department">
+            <summary>
+            部门实体
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.DepartmentCode">
+            <summary>
+            部门编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.DepartmentName">
+            <summary>
+            部门名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.ParentId">
+            <summary>
+            上级部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.SortOrder">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.Level">
+            <summary>
+            层级
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.Path">
+            <summary>
+            部门路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.Parent">
+            <summary>
+            导航属性 - 上级部门
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.Children">
+            <summary>
+            导航属性 - 下级部门
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Department.Users">
+            <summary>
+            导航属性 - 部门用户
             </summary>
         </member>
         <member name="T:Esop.Api.Models.Entities.DeviceEntity">
@@ -3150,6 +4860,151 @@
             更新时间（UTC）。
             </summary>
         </member>
+        <member name="T:Esop.Api.Models.Entities.Menu">
+            <summary>
+            菜单实体
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.MenuName">
+            <summary>
+            菜单名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.MenuCode">
+            <summary>
+            菜单编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.ParentId">
+            <summary>
+            上级菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.MenuType">
+            <summary>
+            菜单类型 (1:目录, 2:菜单, 3:按钮)
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.Path">
+            <summary>
+            菜单路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.Component">
+            <summary>
+            组件路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.Permission">
+            <summary>
+            权限标识
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.Icon">
+            <summary>
+            图标
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.SortOrder">
+            <summary>
+            排序
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.Level">
+            <summary>
+            层级
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.MenuPath">
+            <summary>
+            菜单路径
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.Description">
+            <summary>
+            菜单描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.IsExternal">
+            <summary>
+            是否外链
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.Parent">
+            <summary>
+            导航属性 - 上级菜单
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.Children">
+            <summary>
+            导航属性 - 下级菜单
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Menu.RoleMenus">
+            <summary>
+            导航属性 - 角色菜单关联
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Entities.Permission">
+            <summary>
+            权限实体
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.PermissionCode">
+            <summary>
+            权限编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.PermissionName">
+            <summary>
+            权限名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.PermissionType">
+            <summary>
+            权限类型 (1:菜单权限, 2:操作权限, 3:数据权限)
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.MenuId">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.Action">
+            <summary>
+            操作类型
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.Resource">
+            <summary>
+            资源标识
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.Description">
+            <summary>
+            权限描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.Menu">
+            <summary>
+            导航属性 - 关联菜单
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Permission.RolePermissions">
+            <summary>
+            导航属性 - 角色权限关联
+            </summary>
+        </member>
         <member name="T:Esop.Api.Models.Entities.ProcessTypeEntity">
             <summary>
             工序类型（例如 SJ=塑胶、HJ=焊接、DPH=动平衡 等）。
@@ -3278,6 +5133,101 @@
         <member name="T:Esop.Api.Models.Entities.PushTriggerType">
             <summary>
             推送触发来源。
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Entities.Role">
+            <summary>
+            角色实体
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Role.RoleCode">
+            <summary>
+            角色编码
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Role.RoleName">
+            <summary>
+            角色名称
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Role.RoleType">
+            <summary>
+            角色类型 (1:系统角色, 2:自定义角色)
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Role.Description">
+            <summary>
+            角色描述
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Role.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Role.UserRoles">
+            <summary>
+            导航属性 - 用户角色关联
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Role.RoleMenus">
+            <summary>
+            导航属性 - 角色菜单关联
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.Role.RolePermissions">
+            <summary>
+            导航属性 - 角色权限关联
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Entities.RoleMenu">
+            <summary>
+            角色菜单关联实体
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.RoleMenu.RoleId">
+            <summary>
+            角色ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.RoleMenu.MenuId">
+            <summary>
+            菜单ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.RoleMenu.Role">
+            <summary>
+            导航属性 - 角色
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.RoleMenu.Menu">
+            <summary>
+            导航属性 - 菜单
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Entities.RolePermission">
+            <summary>
+            角色权限关联实体
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.RolePermission.RoleId">
+            <summary>
+            角色ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.RolePermission.PermissionId">
+            <summary>
+            权限ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.RolePermission.Role">
+            <summary>
+            导航属性 - 角色
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.RolePermission.Permission">
+            <summary>
+            导航属性 - 权限
             </summary>
         </member>
         <member name="T:Esop.Api.Models.Entities.SyncJobEntity">
@@ -3595,6 +5545,116 @@
             生效结束时间（UTC，可空）。
             </summary>
         </member>
+        <member name="T:Esop.Api.Models.Entities.User">
+            <summary>
+            用户实体
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.UserName">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.PasswordHash">
+            <summary>
+            密码哈希
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.Email">
+            <summary>
+            邮箱
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.PhoneNumber">
+            <summary>
+            手机号
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.RealName">
+            <summary>
+            真实姓名
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.Avatar">
+            <summary>
+            头像URL
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.DepartmentId">
+            <summary>
+            所属部门ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.Position">
+            <summary>
+            职位
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.IsActive">
+            <summary>
+            是否激活
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.IsLocked">
+            <summary>
+            是否锁定
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.LockoutEnd">
+            <summary>
+            锁定结束时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.AccessFailedCount">
+            <summary>
+            登录失败次数
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.LastLoginTime">
+            <summary>
+            最后登录时间
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.LastLoginIp">
+            <summary>
+            最后登录IP
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.Department">
+            <summary>
+            导航属性 - 所属部门
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.User.UserRoles">
+            <summary>
+            导航属性 - 用户角色
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Models.Entities.UserRole">
+            <summary>
+            用户角色关联实体
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.UserRole.UserId">
+            <summary>
+            用户ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.UserRole.RoleId">
+            <summary>
+            角色ID
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.UserRole.User">
+            <summary>
+            导航属性 - 用户
+            </summary>
+        </member>
+        <member name="P:Esop.Api.Models.Entities.UserRole.Role">
+            <summary>
+            导航属性 - 角色
+            </summary>
+        </member>
         <member name="T:Esop.Api.Models.Entities.WorkOrderEntity">
             <summary>
             工单（今日/历史）
@@ -3790,6 +5850,342 @@
             软删除标记（保留扩展可能）
             </summary>
         </member>
+        <member name="T:Esop.Api.Services.IAuthService">
+            <summary>
+            认证服务接口
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.LoginAsync(Esop.Api.Models.Dtos.LoginRequestDto)">
+            <summary>
+            用户登录
+            </summary>
+            <param name="dto">登录请求信息</param>
+            <returns>登录响应信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.LogoutAsync(System.Guid)">
+            <summary>
+            用户登出
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>是否登出成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.RefreshTokenAsync(System.String)">
+            <summary>
+            刷新令牌
+            </summary>
+            <param name="refreshToken">刷新令牌</param>
+            <returns>新的登录响应信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.ValidatePermissionAsync(System.Guid,System.String)">
+            <summary>
+            验证用户权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="permissionCode">权限代码</param>
+            <returns>是否拥有权限</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.ValidateTokenAsync(System.String)">
+            <summary>
+            验证访问令牌
+            </summary>
+            <param name="token">访问令牌</param>
+            <returns>用户ID，验证失败返回null</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.GetCurrentUserAsync(System.Guid)">
+            <summary>
+            获取当前用户信息
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>用户信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.CheckPermissionAsync(System.Guid,System.String)">
+            <summary>
+            验证用户权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="permissionCode">权限编码</param>
+            <returns>是否拥有权限</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.CheckMenuAccessAsync(System.Guid,System.String)">
+            <summary>
+            验证用户菜单访问权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="menuCode">菜单编码</param>
+            <returns>是否拥有访问权限</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.GetUserPermissionsAsync(System.Guid)">
+            <summary>
+            获取用户权限列表
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>权限列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.GetUserMenusAsync(System.Guid)">
+            <summary>
+            获取用户菜单列表
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>菜单列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.ForceLogoutAsync(System.Guid)">
+            <summary>
+            强制用户下线
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>是否操作成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.ValidatePasswordStrength(System.String)">
+            <summary>
+            验证密码强度
+            </summary>
+            <param name="password">密码</param>
+            <returns>是否满足强度要求</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.GeneratePasswordHash(System.String)">
+            <summary>
+            生成密码哈希
+            </summary>
+            <param name="password">原始密码</param>
+            <returns>密码哈希</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IAuthService.VerifyPassword(System.String,System.String)">
+            <summary>
+            验证密码
+            </summary>
+            <param name="password">原始密码</param>
+            <param name="passwordHash">密码哈希</param>
+            <returns>是否验证成功</returns>
+        </member>
+        <member name="T:Esop.Api.Services.IDepartmentService">
+            <summary>
+            部门管理服务接口
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.CreateDepartmentAsync(Esop.Api.Models.Dtos.CreateDepartmentDto)">
+            <summary>
+            创建部门
+            </summary>
+            <param name="dto">部门创建信息</param>
+            <returns>创建的部门信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.UpdateDepartmentAsync(Esop.Api.Models.Dtos.UpdateDepartmentDto)">
+            <summary>
+            更新部门
+            </summary>
+            <param name="dto">部门更新信息</param>
+            <returns>更新后的部门信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.DeleteDepartmentAsync(System.Guid)">
+            <summary>
+            删除部门
+            </summary>
+            <param name="departmentId">部门ID</param>
+            <returns>是否删除成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.GetDepartmentByIdAsync(System.Guid)">
+            <summary>
+            根据ID获取部门
+            </summary>
+            <param name="departmentId">部门ID</param>
+            <returns>部门信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.GetDepartmentByCodeAsync(System.String)">
+            <summary>
+            根据部门编码获取部门
+            </summary>
+            <param name="departmentCode">部门编码</param>
+            <returns>部门信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.GetDepartmentsAsync(Esop.Api.Models.Dtos.DepartmentQueryDto)">
+            <summary>
+            查询部门列表
+            </summary>
+            <param name="query">查询条件</param>
+            <returns>分页部门列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.GetAllDepartmentsAsync">
+            <summary>
+            获取所有部门
+            </summary>
+            <returns>部门列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.GetDepartmentTreeAsync">
+            <summary>
+            获取部门树形结构
+            </summary>
+            <returns>部门树形结构</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.GetChildDepartmentsAsync(System.Nullable{System.Guid})">
+            <summary>
+            根据父部门ID获取子部门列表
+            </summary>
+            <param name="parentId">父部门ID</param>
+            <returns>子部门列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.GetDepartmentUsersAsync(System.Guid)">
+            <summary>
+            获取部门用户列表
+            </summary>
+            <param name="departmentId">部门ID</param>
+            <returns>用户列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.MoveDepartmentAsync(System.Guid,System.Nullable{System.Guid})">
+            <summary>
+            移动部门
+            </summary>
+            <param name="departmentId">部门ID</param>
+            <param name="newParentId">新的父部门ID</param>
+            <returns>是否移动成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.SetDepartmentStatusAsync(System.Guid,System.Boolean)">
+            <summary>
+            启用/禁用部门
+            </summary>
+            <param name="departmentId">部门ID</param>
+            <param name="isEnabled">是否启用</param>
+            <returns>是否操作成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.GetDepartmentPathAsync(System.Guid)">
+            <summary>
+            获取部门路径
+            </summary>
+            <param name="departmentId">部门ID</param>
+            <returns>部门路径列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IDepartmentService.GetUserDepartmentAsync(System.Guid)">
+            <summary>
+            获取用户所属部门
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>部门信息</returns>
+        </member>
+        <member name="T:Esop.Api.Services.IMenuService">
+            <summary>
+            菜单管理服务接口
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.CreateMenuAsync(Esop.Api.Models.Dtos.CreateMenuDto)">
+            <summary>
+            创建菜单
+            </summary>
+            <param name="dto">菜单创建信息</param>
+            <returns>创建的菜单信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.UpdateMenuAsync(System.Int32,Esop.Api.Models.Dtos.UpdateMenuDto)">
+            <summary>
+            更新菜单
+            </summary>
+            <param name="id">菜单ID</param>
+            <param name="dto">菜单更新信息</param>
+            <returns>更新后的菜单信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.DeleteMenuAsync(System.Guid)">
+            <summary>
+            删除菜单
+            </summary>
+            <param name="menuId">菜单ID</param>
+            <returns>是否删除成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetMenuByIdAsync(System.Guid)">
+            <summary>
+            根据ID获取菜单
+            </summary>
+            <param name="menuId">菜单ID</param>
+            <returns>菜单信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetMenuByCodeAsync(System.String)">
+            <summary>
+            根据菜单编码获取菜单
+            </summary>
+            <param name="menuCode">菜单编码</param>
+            <returns>菜单信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetMenusAsync(Esop.Api.Models.Dtos.MenuQueryDto)">
+            <summary>
+            查询菜单列表
+            </summary>
+            <param name="query">查询条件</param>
+            <returns>分页菜单列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetAllMenusAsync">
+            <summary>
+            获取所有菜单
+            </summary>
+            <returns>菜单列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetUserMenusAsync(System.Guid)">
+            <summary>
+            获取用户菜单树
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>菜单树形结构</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetRoleMenusAsync(System.Guid)">
+            <summary>
+            获取角色菜单树
+            </summary>
+            <param name="roleId">角色ID</param>
+            <returns>菜单树形结构</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetMenuTreeAsync">
+            <summary>
+            获取菜单树形结构
+            </summary>
+            <returns>菜单树形结构</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetChildMenusAsync(System.Nullable{System.Guid})">
+            <summary>
+            根据父菜单ID获取子菜单列表
+            </summary>
+            <param name="parentId">父菜单ID</param>
+            <returns>子菜单列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.SetMenuStatusAsync(System.Guid,System.Boolean)">
+            <summary>
+            启用/禁用菜单
+            </summary>
+            <param name="menuId">菜单ID</param>
+            <param name="isEnabled">是否启用</param>
+            <returns>是否操作成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.CheckUserMenuAccessAsync(System.Guid,System.String)">
+            <summary>
+            验证用户是否拥有菜单访问权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="menuCode">菜单编码</param>
+            <returns>是否拥有访问权限</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetMenuPathAsync(System.Guid)">
+            <summary>
+            获取菜单路径
+            </summary>
+            <param name="menuId">菜单ID</param>
+            <returns>菜单路径列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetUserMenuTreeAsync(System.Guid)">
+            <summary>
+            获取用户菜单树
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>菜单树列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.GetRoleMenuTreeAsync(System.Guid)">
+            <summary>
+            获取角色菜单树
+            </summary>
+            <param name="roleId">角色ID</param>
+            <returns>菜单树列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IMenuService.ValidateMenuAccessAsync(System.Guid,System.String)">
+            <summary>
+            验证菜单访问权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="routePath">路由路径</param>
+            <returns>是否有访问权限</returns>
+        </member>
         <member name="T:Esop.Api.Services.Impl.ConnectionHealthMonitor">
             <summary>
             连接健康监控器实现
@@ -3858,6 +6254,106 @@
         <member name="M:Esop.Api.Services.Impl.DataConsistencyService.CleanupExpiredDataAsync(System.TimeSpan)">
             <summary>
             清理过期的设备同步信息和未同步操作队列中的数据
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Services.Impl.DepartmentService">
+            <summary>
+            部门管理服务实现
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.CreateDepartmentAsync(Esop.Api.Models.Dtos.CreateDepartmentDto)">
+            <summary>
+            创建部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.UpdateDepartmentAsync(Esop.Api.Models.Dtos.UpdateDepartmentDto)">
+            <summary>
+            更新部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.DeleteDepartmentAsync(System.Guid)">
+            <summary>
+            删除部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.GetDepartmentByIdAsync(System.Guid)">
+            <summary>
+            根据ID获取部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.GetDepartmentByCodeAsync(System.String)">
+            <summary>
+            根据部门编码获取部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.GetDepartmentsAsync(Esop.Api.Models.Dtos.DepartmentQueryDto)">
+            <summary>
+            查询部门列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.GetAllDepartmentsAsync">
+            <summary>
+            获取所有部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.GetDepartmentTreeAsync">
+            <summary>
+            获取部门树形结构
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.GetChildDepartmentsAsync(System.Nullable{System.Guid})">
+            <summary>
+            根据父部门ID获取子部门列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.GetDepartmentUsersAsync(System.Guid)">
+            <summary>
+            获取部门用户列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.MoveDepartmentAsync(System.Guid,System.Nullable{System.Guid})">
+            <summary>
+            移动部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.SetDepartmentStatusAsync(System.Guid,System.Boolean)">
+            <summary>
+            启用/禁用部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.GetDepartmentPathAsync(System.Guid)">
+            <summary>
+            获取部门路径
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.GetUserDepartmentAsync(System.Guid)">
+            <summary>
+            获取用户所在部门
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.MapToDepartmentDtoAsync(Esop.Api.Models.Entities.Department)">
+            <summary>
+            将部门实体映射为DTO
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.BuildDepartmentTree(Esop.Api.Models.Dtos.DepartmentDto,System.Collections.Generic.List{Esop.Api.Models.Dtos.DepartmentDto})">
+            <summary>
+            构建部门树形结构
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.UpdateDepartmentHierarchyAsync(Esop.Api.Models.Entities.Department,System.Nullable{System.Guid})">
+            <summary>
+            更新部门层级和路径
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.UpdateChildDepartmentsHierarchyAsync(System.Guid,System.Int32,System.String)">
+            <summary>
+            递归更新子部门的层级和路径
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.DepartmentService.CheckCyclicReferenceAsync(System.Guid,System.Guid)">
+            <summary>
+            检查是否存在循环引用
             </summary>
         </member>
         <member name="T:Esop.Api.Services.Impl.DeviceService">
@@ -3975,6 +6471,181 @@
         <member name="M:Esop.Api.Services.Impl.FileMappingService.TryBuiltIn(System.String)">
             <summary>
             尝试使用内置规则映射远程文件路径到本地文件路径
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Services.Impl.MenuService">
+            <summary>
+            菜单管理服务实现
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.CreateMenuAsync(Esop.Api.Models.Dtos.CreateMenuDto)">
+            <summary>
+            创建菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.UpdateMenuAsync(System.Int32,Esop.Api.Models.Dtos.UpdateMenuDto)">
+            <summary>
+            更新菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.DeleteMenuAsync(System.Guid)">
+            <summary>
+            删除菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetMenuByIdAsync(System.Guid)">
+            <summary>
+            获取菜单信息
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetMenuByCodeAsync(System.String)">
+            <summary>
+            根据菜单编码获取菜单信息
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetMenusAsync(Esop.Api.Models.Dtos.MenuQueryDto)">
+            <summary>
+            获取菜单列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetAllMenusAsync">
+            <summary>
+            获取所有菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetUserMenusAsync(System.Guid)">
+            <summary>
+            获取用户菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetRoleMenusAsync(System.Guid)">
+            <summary>
+            获取角色菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetUserMenuTreeAsync(System.Guid)">
+            <summary>
+            获取用户菜单树
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetMenuTreeAsync">
+            <summary>
+            获取菜单树
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetChildMenusAsync(System.Nullable{System.Guid})">
+            <summary>
+            获取子菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetRoleMenuTreeAsync(System.Guid)">
+            <summary>
+            获取角色菜单树
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.SetMenuStatusAsync(System.Guid,System.Boolean)">
+            <summary>
+            设置菜单状态
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.ValidateMenuAccessAsync(System.Guid,System.String)">
+            <summary>
+            验证菜单访问权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.GetMenuPathAsync(System.Guid)">
+            <summary>
+            获取菜单路径
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.CheckUserMenuAccessAsync(System.Guid,System.String)">
+            <summary>
+            检查用户菜单访问权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.MenuService.BuildMenuTree(System.Collections.Generic.List{Esop.Api.Models.Dtos.MenuDto},System.Nullable{System.Guid})">
+            <summary>
+            构建菜单树
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Services.Impl.PermissionService">
+            <summary>
+            权限管理服务实现
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.CreatePermissionAsync(Esop.Api.Models.Dtos.CreatePermissionDto)">
+            <summary>
+            创建权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.UpdatePermissionAsync(System.Int32,Esop.Api.Models.Dtos.UpdatePermissionDto)">
+            <summary>
+            更新权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.DeletePermissionAsync(System.Guid)">
+            <summary>
+            删除权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.GetPermissionByIdAsync(System.Guid)">
+            <summary>
+            获取权限信息
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.GetPermissionsAsync(Esop.Api.Models.Dtos.PermissionQueryDto)">
+            <summary>
+            获取权限列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.GetAllPermissionsAsync">
+            <summary>
+            获取所有权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.GetPermissionsByTypeAsync(System.String)">
+            <summary>
+            根据类型获取权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.GetPermissionsByMenuAsync(System.Guid)">
+            <summary>
+            根据菜单获取权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.GetPermissionsByRoleAsync(System.Guid)">
+            <summary>
+            根据角色获取权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.GetPermissionsByUserAsync(System.Guid)">
+            <summary>
+            根据用户获取权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.GetPermissionByCodeAsync(System.String)">
+            <summary>
+            根据权限编码获取权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.CheckUserPermissionAsync(System.Guid,System.String)">
+            <summary>
+            验证用户权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.CheckUserAnyPermissionAsync(System.Guid,System.Collections.Generic.List{System.String})">
+            <summary>
+            验证用户是否拥有指定权限列表中的任一权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.CheckUserAllPermissionsAsync(System.Guid,System.Collections.Generic.List{System.String})">
+            <summary>
+            验证用户是否拥有指定权限列表中的所有权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.PermissionService.ValidateUserPermissionAsync(System.Guid,System.String)">
+            <summary>
+            验证用户权限
             </summary>
         </member>
         <member name="T:Esop.Api.Services.Impl.PollingConnectionProtocol">
@@ -4115,6 +6786,76 @@
             </summary>
             <param name="failures"></param>
         </member>
+        <member name="T:Esop.Api.Services.Impl.RoleService">
+            <summary>
+            角色管理服务实现
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.CreateRoleAsync(Esop.Api.Models.Dtos.CreateRoleDto)">
+            <summary>
+            创建角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.UpdateRoleAsync(Esop.Api.Models.Dtos.UpdateRoleDto)">
+            <summary>
+            更新角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.DeleteRoleAsync(System.Guid)">
+            <summary>
+            删除角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.GetRoleByCodeAsync(System.String)">
+            <summary>
+            根据角色编码获取角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.GetAllRolesAsync">
+            <summary>
+            获取所有角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.GetRoleByIdAsync(System.Guid)">
+            <summary>
+            获取角色信息
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.GetRolesAsync(Esop.Api.Models.Dtos.RoleQueryDto)">
+            <summary>
+            获取角色列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.AssignRolePermissionsAsync(Esop.Api.Models.Dtos.RolePermissionAssignmentDto)">
+            <summary>
+            分配角色权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.AssignRoleMenusAsync(Esop.Api.Models.Dtos.RoleMenuAssignmentDto)">
+            <summary>
+            分配角色菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.GetRolePermissionsAsync(System.Guid)">
+            <summary>
+            获取角色权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.GetRoleMenusAsync(System.Guid)">
+            <summary>
+            获取角色菜单
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.GetRoleUsersAsync(System.Guid)">
+            <summary>
+            获取角色用户列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.RoleService.SetRoleStatusAsync(System.Guid,System.Boolean)">
+            <summary>
+            设置角色状态
+            </summary>
+        </member>
         <member name="T:Esop.Api.Services.Impl.SignalRConnectionProtocol">
             <summary>
             SignalR连接协议实现，用于管理设备与SignalRHub的连接
@@ -4153,6 +6894,81 @@
         <member name="T:Esop.Api.Services.Impl.SseMessage">
             <summary>
             SSE消息
+            </summary>
+        </member>
+        <member name="T:Esop.Api.Services.Impl.UserService">
+            <summary>
+            用户管理服务实现
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.CreateUserAsync(Esop.Api.Models.Dtos.CreateUserDto)">
+            <summary>
+            创建用户
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.UpdateUserAsync(Esop.Api.Models.Dtos.UpdateUserDto)">
+            <summary>
+            更新用户
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.DeleteUserAsync(System.Guid)">
+            <summary>
+            删除用户
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.GetUserByUserNameAsync(System.String)">
+            <summary>
+            根据用户名获取用户
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.GetUserByIdAsync(System.Guid)">
+            <summary>
+            获取用户信息
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.GetUsersAsync(Esop.Api.Models.Dtos.UserQueryDto)">
+            <summary>
+            获取用户列表
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.ResetPasswordAsync(System.Guid,System.String)">
+            <summary>
+            重置用户密码
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.ChangePasswordAsync(System.Guid,System.String,System.String)">
+            <summary>
+            修改用户密码
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.SetUserStatusAsync(System.Guid,System.Boolean)">
+            <summary>
+            设置用户状态
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.AssignUserRolesAsync(Esop.Api.Models.Dtos.UserRoleAssignmentDto)">
+            <summary>
+            分配用户角色
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.GetUserPermissionsAsync(System.Guid)">
+            <summary>
+            获取用户权限
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.ValidateUserAsync(System.String,System.String)">
+            <summary>
+            验证用户登录
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.GeneratePasswordHash(System.String)">
+            <summary>
+            生成密码哈希
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.Impl.UserService.VerifyPassword(System.String,System.String)">
+            <summary>
+            验证密码
             </summary>
         </member>
         <member name="T:Esop.Api.Services.Impl.WorkOrderService">
@@ -5136,6 +7952,318 @@
             <param name="deviceCode">设备编码</param>
             <returns>工单列表及其当前的处理状态集合</returns>
             </summary>
+        </member>
+        <member name="T:Esop.Api.Services.IPermissionService">
+            <summary>
+            权限管理服务接口
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.CreatePermissionAsync(Esop.Api.Models.Dtos.CreatePermissionDto)">
+            <summary>
+            创建权限
+            </summary>
+            <param name="dto">权限创建信息</param>
+            <returns>创建的权限信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.UpdatePermissionAsync(System.Int32,Esop.Api.Models.Dtos.UpdatePermissionDto)">
+            <summary>
+            更新权限
+            </summary>
+            <param name="id">权限ID</param>
+            <param name="dto">权限更新信息</param>
+            <returns>更新后的权限信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.DeletePermissionAsync(System.Guid)">
+            <summary>
+            删除权限
+            </summary>
+            <param name="permissionId">权限ID</param>
+            <returns>是否删除成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.GetPermissionByIdAsync(System.Guid)">
+            <summary>
+            根据ID获取权限
+            </summary>
+            <param name="permissionId">权限ID</param>
+            <returns>权限信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.GetPermissionByCodeAsync(System.String)">
+            <summary>
+            根据权限编码获取权限
+            </summary>
+            <param name="permissionCode">权限编码</param>
+            <returns>权限信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.GetPermissionsAsync(Esop.Api.Models.Dtos.PermissionQueryDto)">
+            <summary>
+            查询权限列表
+            </summary>
+            <param name="query">查询条件</param>
+            <returns>分页权限列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.GetAllPermissionsAsync">
+            <summary>
+            获取所有权限
+            </summary>
+            <returns>权限列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.GetPermissionsByTypeAsync(System.String)">
+            <summary>
+            根据权限类型获取权限列表
+            </summary>
+            <param name="permissionType">权限类型</param>
+            <returns>权限列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.GetPermissionsByMenuAsync(System.Guid)">
+            <summary>
+            获取菜单关联的权限
+            </summary>
+            <param name="menuId">菜单ID</param>
+            <returns>权限列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.GetPermissionsByRoleAsync(System.Guid)">
+            <summary>
+            获取角色关联的权限
+            </summary>
+            <param name="roleId">角色ID</param>
+            <returns>权限列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.GetPermissionsByUserAsync(System.Guid)">
+            <summary>
+            获取用户关联的权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>权限列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.CheckUserPermissionAsync(System.Guid,System.String)">
+            <summary>
+            验证用户是否拥有指定权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="permissionCode">权限编码</param>
+            <returns>是否拥有权限</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.CheckUserAnyPermissionAsync(System.Guid,System.Collections.Generic.List{System.String})">
+            <summary>
+            验证用户是否拥有指定权限列表中的任一权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="permissionCodes">权限编码列表</param>
+            <returns>是否拥有任一权限</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.CheckUserAllPermissionsAsync(System.Guid,System.Collections.Generic.List{System.String})">
+            <summary>
+            验证用户是否拥有指定权限列表中的所有权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="permissionCodes">权限编码列表</param>
+            <returns>是否拥有所有权限</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.ValidateUserPermissionAsync(System.Guid,System.String)">
+            <summary>
+            验证用户权限
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="permissionCode">权限编码</param>
+            <returns>是否拥有权限</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IPermissionService.SetPermissionStatusAsync(System.Guid,System.Boolean)">
+            <summary>
+            设置权限状态
+            </summary>
+            <param name="permissionId">权限ID</param>
+            <param name="isEnabled">是否启用</param>
+            <returns>是否设置成功</returns>
+        </member>
+        <member name="T:Esop.Api.Services.IRoleService">
+            <summary>
+            角色管理服务接口
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.CreateRoleAsync(Esop.Api.Models.Dtos.CreateRoleDto)">
+            <summary>
+            创建角色
+            </summary>
+            <param name="dto">角色创建信息</param>
+            <returns>创建的角色信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.UpdateRoleAsync(Esop.Api.Models.Dtos.UpdateRoleDto)">
+            <summary>
+            更新角色
+            </summary>
+            <param name="dto">角色更新信息</param>
+            <returns>更新后的角色信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.DeleteRoleAsync(System.Guid)">
+            <summary>
+            删除角色
+            </summary>
+            <param name="roleId">角色ID</param>
+            <returns>是否删除成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.GetRoleByIdAsync(System.Guid)">
+            <summary>
+            根据ID获取角色
+            </summary>
+            <param name="roleId">角色ID</param>
+            <returns>角色信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.GetRoleByCodeAsync(System.String)">
+            <summary>
+            根据角色编码获取角色
+            </summary>
+            <param name="roleCode">角色编码</param>
+            <returns>角色信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.GetRolesAsync(Esop.Api.Models.Dtos.RoleQueryDto)">
+            <summary>
+            查询角色列表
+            </summary>
+            <param name="query">查询条件</param>
+            <returns>分页角色列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.GetAllRolesAsync">
+            <summary>
+            获取所有角色
+            </summary>
+            <returns>角色列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.AssignRolePermissionsAsync(Esop.Api.Models.Dtos.RolePermissionAssignmentDto)">
+            <summary>
+            分配角色权限
+            </summary>
+            <param name="dto">角色权限分配信息</param>
+            <returns>是否分配成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.AssignRoleMenusAsync(Esop.Api.Models.Dtos.RoleMenuAssignmentDto)">
+            <summary>
+            分配角色菜单
+            </summary>
+            <param name="dto">角色菜单分配信息</param>
+            <returns>是否分配成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.GetRolePermissionsAsync(System.Guid)">
+            <summary>
+            获取角色权限列表
+            </summary>
+            <param name="roleId">角色ID</param>
+            <returns>权限列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.GetRoleMenusAsync(System.Guid)">
+            <summary>
+            获取角色菜单列表
+            </summary>
+            <param name="roleId">角色ID</param>
+            <returns>菜单列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.GetRoleUsersAsync(System.Guid)">
+            <summary>
+            获取角色用户列表
+            </summary>
+            <param name="roleId">角色ID</param>
+            <returns>用户列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IRoleService.SetRoleStatusAsync(System.Guid,System.Boolean)">
+            <summary>
+            启用/禁用角色
+            </summary>
+            <param name="roleId">角色ID</param>
+            <param name="isEnabled">是否启用</param>
+            <returns>是否操作成功</returns>
+        </member>
+        <member name="T:Esop.Api.Services.IUserService">
+            <summary>
+            用户管理服务接口
+            </summary>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.CreateUserAsync(Esop.Api.Models.Dtos.CreateUserDto)">
+            <summary>
+            创建用户
+            </summary>
+            <param name="dto">用户创建信息</param>
+            <returns>创建的用户信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.UpdateUserAsync(Esop.Api.Models.Dtos.UpdateUserDto)">
+            <summary>
+            更新用户
+            </summary>
+            <param name="dto">用户更新信息</param>
+            <returns>更新后的用户信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.DeleteUserAsync(System.Guid)">
+            <summary>
+            删除用户
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>是否删除成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.GetUserByIdAsync(System.Guid)">
+            <summary>
+            根据ID获取用户
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>用户信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.GetUserByUserNameAsync(System.String)">
+            <summary>
+            根据用户名获取用户
+            </summary>
+            <param name="userName">用户名</param>
+            <returns>用户信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.GetUsersAsync(Esop.Api.Models.Dtos.UserQueryDto)">
+            <summary>
+            查询用户列表
+            </summary>
+            <param name="query">查询条件</param>
+            <returns>分页用户列表</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.ResetPasswordAsync(System.Guid,System.String)">
+            <summary>
+            重置用户密码
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="newPassword">新密码</param>
+            <returns>是否重置成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.ChangePasswordAsync(System.Guid,System.String,System.String)">
+            <summary>
+            修改用户密码
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="oldPassword">旧密码</param>
+            <param name="newPassword">新密码</param>
+            <returns>是否修改成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.SetUserStatusAsync(System.Guid,System.Boolean)">
+            <summary>
+            启用/禁用用户
+            </summary>
+            <param name="userId">用户ID</param>
+            <param name="isEnabled">是否启用</param>
+            <returns>是否操作成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.AssignUserRolesAsync(Esop.Api.Models.Dtos.UserRoleAssignmentDto)">
+            <summary>
+            分配用户角色
+            </summary>
+            <param name="dto">用户角色分配信息</param>
+            <returns>是否分配成功</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.GetUserPermissionsAsync(System.Guid)">
+            <summary>
+            获取用户权限信息
+            </summary>
+            <param name="userId">用户ID</param>
+            <returns>用户权限信息</returns>
+        </member>
+        <member name="M:Esop.Api.Services.IUserService.ValidateUserAsync(System.String,System.String)">
+            <summary>
+            验证用户登录
+            </summary>
+            <param name="userName">用户名</param>
+            <param name="password">密码</param>
+            <returns>用户信息，验证失败返回null</returns>
         </member>
         <member name="T:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions">
             <summary>

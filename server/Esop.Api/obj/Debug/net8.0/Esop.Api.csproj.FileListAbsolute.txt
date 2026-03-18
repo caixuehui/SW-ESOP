@@ -136,3 +136,7 @@ D:\ESOP\SW-ESOP\server\Esop.Api\obj\Debug\net8.0\Esop.Api.xml
 D:\ESOP\SW-ESOP\server\Esop.Api\obj\Debug\net8.0\Esop.Api.pdb
 D:\ESOP\SW-ESOP\server\Esop.Api\obj\Debug\net8.0\Esop.Api.genruntimeconfig.cache
 D:\ESOP\SW-ESOP\server\Esop.Api\obj\Debug\net8.0\ref\Esop.Api.dll
+d:\ESOP\SW-ESOP\server\Esop.Api\bin\Debug\net8.0\BCrypt.Net-Next.dll
+D:\ESOP\SW-ESOP\server\Esop.Api\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\ESOP\SW-ESOP\server\Esop.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\ESOP\SW-ESOP\server\Esop.Api\obj\Debug\net8.0\swae.build.ex.cache

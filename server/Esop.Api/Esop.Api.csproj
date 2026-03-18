@@ -12,7 +12,8 @@
   <ItemGroup>
     <!-- ORM 与数据库 -->
     <PackageReference Include="SqlSugarCore" Version="5.1.4.155" />
-  <PackageReference Include="Microsoft.Data.SqlClient" Version="4.1.0" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="4.1.0" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <!-- 日志 -->
     <PackageReference Include="Serilog.AspNetCore" Version="8.0.1" />
     <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
@@ -28,6 +29,8 @@
     <PackageReference Include="SSH.NET" Version="2023.0.1" />
     <!-- 实时通信 -->
     <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0" />
+    <!-- JWT 认证 -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.7" />
     <!-- 速率限制 / Redis 背板（可选） -->
     <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.0.7" />
     <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="8.0.7" />

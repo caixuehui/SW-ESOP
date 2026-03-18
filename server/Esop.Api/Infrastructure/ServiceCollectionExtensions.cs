@@ -1,6 +1,7 @@
 using Esop.Api.Services.Impl;
 using Esop.Api.Services.Interfaces;
 using Esop.Api.Infrastructure.Logging;
+using Esop.Api.Services;
 
 namespace Microsoft.Extensions.DependencyInjection
 {
@@ -20,6 +21,11 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddScoped<IFileMappingService, FileMappingService>();
             services.AddScoped<IRealtimeNotifier, RealtimeNotifier>();
             services.AddScoped<Esop.Api.Services.Interfaces.Dictionary.IDictionaryService, Esop.Api.Services.Impl.Dictionary.DictionaryService>();
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IRoleService, RoleService>();
+            services.AddScoped<IMenuService, MenuService>();
+            services.AddScoped<IPermissionService, PermissionService>();
+            services.AddScoped<IDepartmentService, DepartmentService>();
             services.AddSingleton<IPushAlertService, PushAlertService>();
             // 日志独立队列写入
             services.AddSingleton<ILogSink, DbLogBackgroundWriterHostedService>();

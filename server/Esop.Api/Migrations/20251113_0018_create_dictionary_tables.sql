@@ -61,13 +61,3 @@ BEGIN
     PRINT 'Table Dictionary already exists';
 END
 
--- 插入一些测试数据
-INSERT INTO [dbo].[DictionaryCategory] ([Id], [CategoryCode], [CategoryName], [Description], [SortOrder])
-SELECT NEWID(), 'SYSTEM_STATUS', '系统状态', '系统运行状态字典', 1
-WHERE NOT EXISTS (SELECT 1 FROM [dbo].[DictionaryCategory] WHERE [CategoryCode] = 'SYSTEM_STATUS');
-
-INSERT INTO [dbo].[DictionaryCategory] ([Id], [CategoryCode], [CategoryName], [Description], [SortOrder])
-SELECT NEWID(), 'DOCUMENT_TYPE', '文档类型', '文档类型字典', 2
-WHERE NOT EXISTS (SELECT 1 FROM [dbo].[DictionaryCategory] WHERE [CategoryCode] = 'DOCUMENT_TYPE');
-
-PRINT 'Inserted sample dictionary categories';

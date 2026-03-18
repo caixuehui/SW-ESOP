@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>角色管理 - ESOP 后台管理</title>
+<link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap.min.css" />
+<link rel="stylesheet" href="/admin/scripts/lib/bootstrap@5.3.8/bootstrap-icons.min.css" />
+<link rel="stylesheet" href="/admin/scripts/lib/vxeui/vxe-table@4.17.15/style.min.css">
+<link rel="stylesheet" href="/admin/scripts/lib/vxeui/vxe-pc-ui@4.10.26/style.min.css"> 
+    <style>
+        .page-header { margin-bottom: 24px; }
+        .toolbar { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 16px; border: 1px solid #dee2e6; }
+        .data-table { background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #dee2e6; }
+        .status-active { color: #198754; }
+        .status-inactive { color: #6c757d; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-4">
+        <div class="page-header">
+            <h4 class="mb-2"><i class="bi bi-shield-check me-2"></i>角色管理</h4>
+            <p class="text-muted mb-0">管理系统角色和权限分配</p>
+        </div>
+
+        <div class="toolbar">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" id="btnAddRole">
+                            <i class="bi bi-plus-lg me-1"></i>新增角色
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex gap-2 justify-content-end">
+                        <div class="input-group" style="max-width: 300px;">
+                            <input type="text" class="form-control" placeholder="搜索角色名称..." id="searchInput">
+                            <button class="btn btn-outline-secondary" type="button" id="btnSearch">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                        <button class="btn btn-outline-secondary" id="btnRefresh">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-table">
+            <div id="roleTable"></div>
+        </div>
+    </div>
+
+    <!-- 角色编辑模态框 -->
+    <div class="modal fade" id="roleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">新增角色</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="roleForm">
+                        <div class="mb-3">
+                            <label class="form-label">角色名称 *</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">角色编码 *</label>
+                            <input type="text" class="form-control" name="code" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">状态</label>
+                            <select class="form-select" name="status">
+                                <option value="1">启用</option>
+                                <option value="0">禁用</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">备注</label>
+                            <textarea class="form-control" name="remark" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="btnSaveRole">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 权限分配模态框 -->
+    <div class="modal fade" id="permissionModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">权限分配</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="permissionTree"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="btnSavePermissions">保存权限</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="/admin/scripts/lib/jquery/jquery-3.7.1.min.js"></script>                                                     
+<script src="/admin/scripts/lib/vxeui/vue@3.5.16/vue.global.prod.js"></script>
+<script src="/admin/scripts/lib/vxeui/xe-utils/xe-utils.umd.min.js"></script>
+<script src="/admin/scripts/lib/axios/axios.min.js"></script>
+<script src="/admin/scripts/lib/vxeui/vxe-pc-ui@4.10.26/index.umd.min.js"></script>
+<script src="/admin/scripts/lib/vxeui/vxe-table@4.17.15/index.umd.min.js"></script>
+    <script src="/admin/scripts/roles.js"></script>
+</body>
+</html>

@@ -12,6 +12,8 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using System.Net.Sockets;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Authentication;
 
 // 选择一个可用的端口。如果指定的端口不可用，会尝试范围内的其他端口。
 // 如果都不可用，返回0表示失败。注意：ListenAnyIP不能使用0端口，否则Kestrel启动会失败
@@ -212,6 +214,26 @@ else
 // 内存缓存
 builder.Services.AddMemoryCache();
 
+// 认证和授权服务注册
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = "Admin";
+    options.DefaultChallengeScheme = "Admin";
+})
+.AddJwtBearer("Bearer", options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = false,
+        ValidateIssuer = false,
+        ValidateAudience = false,
+        ValidateLifetime = true,
+        ClockSkew = TimeSpan.Zero
+    };
+})
+.AddScheme<AuthenticationSchemeOptions, Esop.Api.Infrastructure.Authentication.AdminAuthenticationHandler>("Admin", options => { });
+builder.Services.AddAuthorization();
+
 // 配置 EsopSettings 从配置文件中读取，默认值为空对象
 var esopSettings = config.GetSection("Esop").Get<EsopSettings>() ?? new EsopSettings();
 builder.Services.AddSingleton(esopSettings);
@@ -333,6 +355,10 @@ app.UseResponseCompression();
 app.UseResponseCaching();
 app.UseRateLimiter();
 app.UseCors("AllowAll");
+
+// 认证和授权中间件
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Prometheus 监控：HTTP 请求监控 + /metrics 端点
 app.UseHttpMetrics();

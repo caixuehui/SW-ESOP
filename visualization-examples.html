@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESOP系统可视化图表实例</title>
+    <script src="https://unpkg.com/@antv/g2@4.2.8/dist/g2.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f7fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .chart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .chart-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .chart {
+            height: 300px;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ESOP系统可视化图表实例</h1>
+            <p>基于AntV G2库的专业数据可视化展示</p>
+        </div>
+
+        <div class="charts-grid">
+            <!-- 折线图 - 设备性能趋势 -->
+            <div class="chart-container">
+                <div class="chart-title">📈 设备性能趋势监控</div>
+                <div class="chart-description">展示设备CPU使用率随时间的变化趋势，帮助识别性能瓶颈</div>
+                <div id="lineChart" class="chart"></div>
+            </div>
+
+            <!-- 饼图 - 权限分布 -->
+            <div class="chart-container">
+                <div class="chart-title">🥧 系统权限分布</div>
+                <div class="chart-description">显示不同权限角色的用户分布情况，便于权限管理</div>
+                <div id="pieChart" class="chart"></div>
+            </div>
+
+            <!-- 柱状图 - 用户活跃度 -->
+            <div class="chart-container">
+                <div class="chart-title">📊 用户活跃度对比</div>
+                <div class="chart-description">比较不同用户组的日活跃用户数量，分析用户参与度</div>
+                <div id="barChart" class="chart"></div>
+            </div>
+
+            <!-- 散点图 - 系统响应时间 -->
+            <div class="chart-container">
+                <div class="chart-title">🔵 系统响应时间分布</div>
+                <div class="chart-description">分析请求量与响应时间的关系，识别性能异常点</div>
+                <div id="scatterChart" class="chart"></div>
+            </div>
+
+            <!-- 雷达图 - 多维度指标 -->
+            <div class="chart-container">
+                <div class="chart-title">🎯 系统多维度指标</div>
+                <div class="chart-description">综合评估系统在多个关键维度的表现情况</div>
+                <div id="radarChart" class="chart"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 折线图数据 - 设备性能趋势
+        const lineData = [
+            { time: '09:00', cpu: 45, memory: 60 },
+            { time: '10:00', cpu: 52, memory: 65 },
+            { time: '11:00', cpu: 61, memory: 70 },
+            { time: '12:00', cpu: 48, memory: 55 },
+            { time: '13:00', cpu: 55, memory: 62 },
+            { time: '14:00', cpu: 68, memory: 75 },
+            { time: '15:00', cpu: 72, memory: 78 },
+            { time: '16:00', cpu: 65, memory: 70 },
+            { time: '17:00', cpu: 58, memory: 65 }
+        ];
+
+        // 饼图数据 - 权限分布
+        const pieData = [
+            { role: '管理员', count: 15, color: '#1890ff' },
+            { role: '操作员', count: 45, color: '#52c41a' },
+            { role: '观察员', count: 25, color: '#faad14' },
+            { role: '访客', count: 15, color: '#f5222d' }
+        ];
+
+        // 柱状图数据 - 用户活跃度
+        const barData = [
+            { group: '生产部门', activeUsers: 120, totalUsers: 150 },
+            { group: '质量部门', activeUsers: 85, totalUsers: 100 },
+            { group: '维护部门', activeUsers: 65, totalUsers: 80 },
+            { group: '管理部门', activeUsers: 40, totalUsers: 50 },
+            { group: '研发部门', activeUsers: 95, totalUsers: 120 }
+        ];
+
+        // 散点图数据 - 系统响应时间
+        const scatterData = [
+            { requests: 100, responseTime: 120, status: '正常' },
+            { requests: 200, responseTime: 180, status: '正常' },
+            { requests: 300, responseTime: 250, status: '正常' },
+            { requests: 400, responseTime: 320, status: '警告' },
+            { requests: 500, responseTime: 450, status: '警告' },
+            { requests: 600, responseTime: 650, status: '异常' },
+            { requests: 350, responseTime: 280, status: '正常' },
+            { requests: 450, responseTime: 380, status: '警告' },
+            { requests: 550, responseTime: 520, status: '异常' }
+        ];
+
+        // 雷达图数据 - 多维度指标
+        const radarData = [
+            { item: '性能', score: 85 },
+            { item: '可用性', score: 90 },
+            { item: '安全性', score: 78 },
+            { item: '可维护性', score: 82 },
+            { item: '扩展性', score: 75 },
+            { item: '用户体验', score: 88 }
+        ];
+
+        // 初始化所有图表
+        function initCharts() {
+            // 1. 折线图 - 设备性能趋势
+            const lineChart = new G2.Chart({
+                container: 'lineChart',
+                autoFit: true,
+                height: 300
+            });
+            lineChart.data(lineData);
+            lineChart.scale({
+                cpu: { min: 0, max: 100 },
+                memory: { min: 0, max: 100 }
+            });
+            lineChart.line().position('time*cpu').color('#1890ff').label('cpu');
+            lineChart.line().position('time*memory').color('#52c41a').label('memory');
+            lineChart.point().position('time*cpu').color('#1890ff').size(3);
+            lineChart.point().position('time*memory').color('#52c41a').size(3);
+            lineChart.legend({
+                position: 'top',
+            });
+            lineChart.tooltip({
+                showCrosshairs: true,
+                shared: true
+            });
+            lineChart.render();
+
+            // 2. 饼图 - 权限分布
+            const pieChart = new G2.Chart({
+                container: 'pieChart',
+                autoFit: true,
+                height: 300
+            });
+            pieChart.data(pieData);
+            pieChart.coordinate('theta', {
+                radius: 0.75
+            });
+            pieChart.tooltip({
+                showTitle: false,
+                showMarkers: false
+            });
+            const pieInterval = pieChart.interval()
+                .adjust('stack')
+                .position('count')
+                .color('role', ['#1890ff', '#52c41a', '#faad14', '#f5222d'])
+                .label('count', {
+                    layout: { type: 'limit-in-plot', cfg: { action: 'ellipsis' } },
+                    content: (data) => {
+                        return `${data.role}: ${data.count}`;
+                    }
+                });
+            pieChart.interaction('element-active');
+            pieChart.render();
+
+            // 3. 柱状图 - 用户活跃度
+            const barChart = new G2.Chart({
+                container: 'barChart',
+                autoFit: true,
+                height: 300
+            });
+            barChart.data(barData);
+            barChart.scale('activeUsers', {
+                nice: true
+            });
+            barChart.interval().position('group*activeUsers').color('#1890ff');
+            barChart.tooltip({
+                showMarkers: false
+            });
+            barChart.interaction('active-region');
+            barChart.render();
+
+            // 4. 散点图 - 系统响应时间
+            const scatterChart = new G2.Chart({
+                container: 'scatterChart',
+                autoFit: true,
+                height: 300
+            });
+            scatterChart.data(scatterData);
+            scatterChart.scale({
+                requests: { nice: true },
+                responseTime: { nice: true }
+            });
+            scatterChart.point()
+                .position('requests*responseTime')
+                .color('status', ['#52c41a', '#faad14', '#f5222d'])
+                .shape('circle')
+                .size(4)
+                .style({
+                    fillOpacity: 0.65
+                });
+            scatterChart.tooltip({
+                showTitle: false
+            });
+            scatterChart.legend('status', {
+                position: 'top',
+            });
+            scatterChart.render();
+
+            // 5. 雷达图 - 多维度指标
+            const radarChart = new G2.Chart({
+                container: 'radarChart',
+                autoFit: true,
+                height: 300
+            });
+            radarChart.data(radarData);
+            radarChart.coordinate('polar', {
+                radius: 0.8
+            });
+            radarChart.scale('score', {
+                min: 0,
+                max: 100
+            });
+            radarChart.axis('item', {
+                line: null,
+                tickLine: null,
+                grid: {
+                    line: {
+                        style: {
+                            lineDash: null
+                        }
+                    }
+                }
+            });
+            radarChart.axis('score', {
+                line: null,
+                tickLine: null,
+                grid: {
+                    type: 'polygon',
+                    line: {
+                        style: {
+                            lineDash: null
+                        }
+                    }
+                }
+            });
+            radarChart.line()
+                .position('item*score')
+                .color('#1890ff')
+                .size(2);
+            radarChart.point()
+                .position('item*score')
+                .color('#1890ff')
+                .shape('circle')
+                .size(3)
+                .style({
+                    stroke: '#fff',
+                    lineWidth: 1,
+                    fillOpacity: 0.6
+                });
+            radarChart.area()
+                .position('item*score')
+                .color('#1890ff')
+                .style({
+                    fillOpacity: 0.1
+                });
+            radarChart.render();
+        }
+
+        // 页面加载完成后初始化图表
+        document.addEventListener('DOMContentLoaded', initCharts);
+    </script>
+</body>
+</html>

@@ -17,6 +17,10 @@
     'LogManage/device-logs.html': { id: 'LogManage/device-logs.html', title: '终端日志', icon: 'bi-phone', url: '/admin/LogManage/device-logs.html' },
     'LogManage/sync-job-logs.html': { id: 'LogManage/sync-job-logs.html', title: '同步作业日志', icon: 'bi-journal-text', url: '/admin/LogManage/sync-job-logs.html' },
     dictionaries: { id: 'dictionaries', title: '数据字典', icon: 'bi-journal-bookmark', url: '/admin/Dictionary/dictionaries.html' },
+    users: { id: 'users', title: '用户管理', icon: 'bi-people', url: '/admin/User/users.html' },
+    roles: { id: 'roles', title: '角色管理', icon: 'bi-person-badge', url: '/admin/Role/roles.html' },
+    permissions: { id: 'permissions', title: '权限管理', icon: 'bi-shield-check', url: '/admin/Permission/permissions.html' },
+    menus: { id: 'menus', title: '菜单管理', icon: 'bi-list', url: '/admin/Menu/menus.html' },
     settings: { id: 'settings', title: '系统设置', icon: 'bi-gear', type: 'internal-settings' }
   };
 
